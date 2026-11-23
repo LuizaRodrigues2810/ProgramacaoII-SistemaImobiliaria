@@ -1,12 +1,41 @@
 package model;
 
+import enums.CategoriaIMovel;
+import enums.FinalidadeImovel;
+import enums.SituacaoImovel;
+
+import java.time.LocalDate;
+import java.util.List;
+
 public class SalaComercial extends Imovel{
     private Integer qtdBanheiros;
     private Integer qtdComodos;
 
+    public SalaComercial(CategoriaIMovel categoria, FinalidadeImovel finalidade,
+                         SituacaoImovel situacao, LocalDate dataConstrucao,
+                         LocalDate dataAnuncio, Double area, Endereco endereco,
+                         Double valorSugerido, List<ClienteProprietario> proprietarios,Integer qtdBanheiros,
+                         Integer qtdComodos) {
+        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
+        this.qtdBanheiros = qtdBanheiros;
+        this.qtdComodos = qtdComodos;
+    }
+
+    public Integer getQtdBanheiros() {
+        return qtdBanheiros;
+    }
+
+    public Integer getQtdComodos() {
+        return qtdComodos;
+    }
+
     //criar o construtor, getters e setters
     @Override
-    public String gerarFichaDetalhada(){}
+    public String gerarFichaDetalhada(){
+        return super.gerarFichaDetalhada()+
+                "\n Quantidade de banheiros:"+getQtdBanheiros()+
+                "\n Quantidade de comodos:"+getQtdComodos();
+    }
     @Override
     public Boolean validarCaracteristicas(){}
 }
