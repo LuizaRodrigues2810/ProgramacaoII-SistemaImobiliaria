@@ -1,26 +1,24 @@
 package model;
 
-import enums.CategoriaIMovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
-
 import java.time.LocalDate;
 import java.util.List;
+import model.enums.FinalidadeImovel;
+import model.enums.CategoriaImovel;
 
-public class Casa extends ImovelResidencial{
-    public Casa(CategoriaIMovel categoria, FinalidadeImovel finalidade, SituacaoImovel situacao,
-                LocalDate dataConstrucao, LocalDate dataAnuncio, Double area, Endereco endereco,
-                Double valorSugerido, List<ClienteProprietario> proprietarios) {
-        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
+public class Casa extends ImovelResidencial {
+
+    public Casa(FinalidadeImovel finalidade, LocalDate dataConstrucao, double area, Endereco endereco, double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites, int qtdSalasEstar, int qtdSalasJantar, int vagasGaragem, boolean possuiArmarioEmbutido, String descricao) {
+        super(finalidade, dataConstrucao, area, endereco, valorSugerido, proprietarios, qtdQuartos, qtdSuites, qtdSalasEstar, qtdSalasJantar, vagasGaragem, possuiArmarioEmbutido, descricao);
+        this.categoria = CategoriaImovel.CASA;
     }
-    //vai herdar os atributos de Imovel e ImovelResidencial
 
     @Override
-    public String gerarFichaDetalhada(){
-        return super.gerarFichaDetalhada();
+    public String gerarFichaDetalhada() {
+        throw new UnsupportedOperationException("A implementar");
     }
+
     @Override
-    public Boolean validarCaracteristicas(){}
-
-
+    public boolean validarCaracteristicas() {
+        throw new UnsupportedOperationException("A implementar");
+    }
 }

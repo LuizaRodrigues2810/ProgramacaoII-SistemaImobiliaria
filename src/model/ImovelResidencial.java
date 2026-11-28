@@ -1,93 +1,86 @@
 package model;
 
-import enums.CategoriaIMovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
-
 import java.time.LocalDate;
 import java.util.List;
+import model.enums.FinalidadeImovel;
 
 public abstract class ImovelResidencial extends Imovel {
-    private Integer qtdQuartos;
-    private Integer qtdSuites;
-    private Integer qtdSalasEstar;
-    private Integer qtdSalasJantar;
-    private Integer vagasGaragem;
-    private Boolean armarioEmbutido;
+    private int qtdQuartos;
+    private int qtdSuites;
+    private int qtdSalasEstar;
+    private int qtdSalasJantar;
+    private int vagasGaragem;
+    private boolean possuiArmarioEmbutido;
     private String descricao;
 
-    public ImovelResidencial(CategoriaIMovel categoria, FinalidadeImovel finalidade, SituacaoImovel situacao, LocalDate dataConstrucao, LocalDate dataAnuncio, Double area, Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios) {
-        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
-
+    protected ImovelResidencial(FinalidadeImovel finalidade, LocalDate dataConstrucao, double area, Endereco endereco, double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites, int qtdSalasEstar, int qtdSalasJantar, int vagasGaragem, boolean possuiArmarioEmbutido, String descricao) {
+        super(finalidade, dataConstrucao, area, endereco, valorSugerido, proprietarios);
+        this.qtdQuartos = qtdQuartos;
+        this.qtdSuites = qtdSuites;
+        this.qtdSalasEstar = qtdSalasEstar;
+        this.qtdSalasJantar = qtdSalasJantar;
+        this.vagasGaragem = vagasGaragem;
+        this.possuiArmarioEmbutido = possuiArmarioEmbutido;
+        this.descricao = descricao;
     }
 
-    public Boolean getArmarioEmbutido() {
-        return armarioEmbutido;
+    public String formatarComodosResidenciais() {
+        throw new UnsupportedOperationException("A implementar");
     }
-    public Integer getQtdQuartos() {
+
+    public int getQtdQuartos() {
         return qtdQuartos;
     }
 
-    public Integer getQtdSalasEstar() {
-        return qtdSalasEstar;
-    }
-
-    public Integer getQtdSalasJantar() {
-        return qtdSalasJantar;
-    }
-
-    public Integer getQtdSuites() {
+    public int getQtdSuites() {
         return qtdSuites;
     }
 
-    public Integer getVagasGaragem() {
+    public int getQtdSalasEstar() {
+        return qtdSalasEstar;
+    }
+
+    public int getQtdSalasJantar() {
+        return qtdSalasJantar;
+    }
+
+    public int getVagasGaragem() {
         return vagasGaragem;
+    }
+
+    public boolean getPossuiArmarioEmbutido() {
+        return possuiArmarioEmbutido;
     }
 
     public String getDescricao() {
         return descricao;
     }
 
-    public void setArmarioEmbutido(Boolean armarioEmbutido) {
-        this.armarioEmbutido = armarioEmbutido;
+    public void setQtdQuartos(int qtdQuartos) {
+        this.qtdQuartos = qtdQuartos;
+    }
+
+    public void setQtdSuites(int qtdSuites) {
+        this.qtdSuites = qtdSuites;
+    }
+
+    public void setQtdSalasEstar(int qtdSalasEstar) {
+        this.qtdSalasEstar = qtdSalasEstar;
+    }
+
+    public void setQtdSalasJantar(int qtdSalasJantar) {
+        this.qtdSalasJantar = qtdSalasJantar;
+    }
+
+    public void setVagasGaragem(int vagasGaragem) {
+        this.vagasGaragem = vagasGaragem;
+    }
+
+    public void setPossuiArmarioEmbutido(boolean possuiArmarioEmbutido) {
+        this.possuiArmarioEmbutido = possuiArmarioEmbutido;
     }
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
-
-    public void setQtdQuartos(Integer qtdQuartos) {
-        this.qtdQuartos = qtdQuartos;
-    }
-
-    public void setQtdSalasEstar(Integer qtdSalasEstar) {
-        this.qtdSalasEstar = qtdSalasEstar;
-    }
-
-    public void setQtdSalasJantar(Integer qtdSalasJantar) {
-        this.qtdSalasJantar = qtdSalasJantar;
-    }
-
-    public void setQtdSuites(Integer qtdSuites) {
-        this.qtdSuites = qtdSuites;
-    }
-
-    public void setVagasGaragem(Integer vagasGaragem) {
-        this.vagasGaragem = vagasGaragem;
-    }
-
-    @Override
-    public String gerarFichaDetalhada() {
-        return super.gerarFichaDetalhada()+
-                "\nQuantidade de quartos: " + getQtdQuartos() +
-                "\nQuantidade de suítes: " + getQtdSuites()+
-                "\nSalas de estar: " + getQtdSalasEstar() +
-                "\nSalas de jantar: " + getQtdSalasJantar() +
-                "\nVagas de garagem: " + getVagasGaragem() +
-                "\nArmários embutidos: " + getVagasGaragem() +
-                "\nDescrição: " + getDescricao();
-    }
-    //precisa criar construtor, getters e setters
-
-    public String formatarComodosResidenciais(){}
 }

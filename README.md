@@ -1,2 +1,19 @@
-# ProgramacaoII-SistemaImobiliaria
-Projeto desenvolvido por estudantes do curso de Sistemas de Informação para a disciplina de Programação II. Consiste em um sistema de gerenciamento imobiliário desenvolvido em Java, com o objetivo de aplicar, na prática, os conceitos de programação e os conhecimentos adquiridos ao longo da disciplina.
+# Sistema da Imobiliária
+
+Projeto de Programação II (SI-2026), UNIFESSPA.
+
+## Estrutura
+
+| Pacote | Conteúdo |
+|---|---|
+| `model` | classes do domínio (`model.enums` e `model.exception`) |
+| `dao` | armazenamento em memória |
+| `controller` | operações do sistema |
+| `view` | telas e menus |
+
+Diagrama de classes: [docs/Diagrama_Imobiliaria.pdf](docs/Diagrama_Imobiliaria.pdf)
+
+## Situação
+
+Estrutura criada a partir do diagrama. Os métodos que lançam
+`UnsupportedOperationException("A implementar")` ainda precisam ser programados.

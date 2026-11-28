@@ -1,53 +1,54 @@
 package model;
 
-import enums.CategoriaIMovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
-
 import java.time.LocalDate;
 import java.util.List;
+import model.enums.FinalidadeImovel;
+import model.enums.CategoriaImovel;
 
-public class Terreno extends Imovel{
-    private Double largura;
-    private Double comprimento;
-    private Boolean acliveDeclive;
+public class Terreno extends Imovel {
+    private double largura;
+    private double comprimento;
+    private boolean possuiAcliveDeclive;
 
-    public Terreno(CategoriaIMovel categoria, FinalidadeImovel finalidade, SituacaoImovel situacao, LocalDate dataConstrucao,
-                   LocalDate dataAnuncio, Double area, Endereco endereco, Double valorSugerido,
-                   List<ClienteProprietario> proprietarios,Double largura,Double comprimento,Boolean acliveDeclive) {
-        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
-        this.acliveDeclive = acliveDeclive;
-        this.comprimento = comprimento;
+    public Terreno(FinalidadeImovel finalidade, LocalDate dataConstrucao, double area, Endereco endereco, double valorSugerido, List<ClienteProprietario> proprietarios, double largura, double comprimento, boolean possuiAcliveDeclive) {
+        super(finalidade, dataConstrucao, area, endereco, valorSugerido, proprietarios);
+        this.categoria = CategoriaImovel.TERRENO;
         this.largura = largura;
+        this.comprimento = comprimento;
+        this.possuiAcliveDeclive = possuiAcliveDeclive;
     }
 
-    public Boolean getAcliveDeclive() {
-        return acliveDeclive;
+    @Override
+    public String gerarFichaDetalhada() {
+        throw new UnsupportedOperationException("A implementar");
     }
 
-    public Double getComprimento() {
-        return comprimento;
+    @Override
+    public boolean validarCaracteristicas() {
+        throw new UnsupportedOperationException("A implementar");
     }
 
-    public Double getLargura() {
+    public double getLargura() {
         return largura;
     }
 
-    public void setAcliveDeclive(Boolean acliveDeclive) {
-        this.acliveDeclive = acliveDeclive;
+    public double getComprimento() {
+        return comprimento;
     }
 
-    public void setComprimento(Double comprimento) {
-        this.comprimento = comprimento;
+    public boolean getPossuiAcliveDeclive() {
+        return possuiAcliveDeclive;
     }
 
-    public void setLargura(Double largura) {
+    public void setLargura(double largura) {
         this.largura = largura;
     }
 
-    //criar o construtor, getters e setters
-    @Override
-    public String gerarFichaDetalhada(){}
-    @Override
-    public Boolean validarCaracteristicas(){}
+    public void setComprimento(double comprimento) {
+        this.comprimento = comprimento;
+    }
+
+    public void setPossuiAcliveDeclive(boolean possuiAcliveDeclive) {
+        this.possuiAcliveDeclive = possuiAcliveDeclive;
+    }
 }

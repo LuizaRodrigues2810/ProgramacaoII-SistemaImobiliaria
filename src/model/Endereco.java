@@ -1,27 +1,15 @@
 package model;
 
 public class Endereco {
-    private final String logradouro;
-    private final String numero;
-    private final String complemento;
-    private final String bairro;
-    private final String cidade;
-    private final String estado;
-    private final String cep;
+    private String logradouro;
+    private String numero;
+    private String complemento;
+    private String bairro;
+    private String cidade;
+    private String estado;
+    private String cep;
 
-
-    public Endereco(String logradouro, String numero, String complemento, String bairro, String cidade,
-                    String estado, String cep) {
-        if (logradouro == null || logradouro.isBlank() ||
-                numero == null || numero.isBlank() ||
-                bairro == null || bairro.isBlank() ||
-                cidade == null || cidade.isBlank() ||
-                estado == null || estado.isBlank() ||
-                cep == null || cep.isBlank()) {
-            throw new IllegalArgumentException("Campos obrigatórios do endereço não podem estar vazios!");
-        }
-
-
+    public Endereco(String logradouro, String numero, String complemento, String bairro, String cidade, String estado, String cep) {
         this.logradouro = logradouro;
         this.numero = numero;
         this.complemento = complemento;
@@ -29,8 +17,10 @@ public class Endereco {
         this.cidade = cidade;
         this.estado = estado;
         this.cep = cep;
+    }
 
-
+    public String getEnderecoCompleto() {
+        throw new UnsupportedOperationException("A implementar");
     }
 
     public String getLogradouro() {
@@ -61,20 +51,31 @@ public class Endereco {
         return cep;
     }
 
-
-    @Override
-    public String toString() {
-        String texto = logradouro + ", " + numero;
-
-        if (complemento != null && !complemento.isBlank()) {
-            texto += ", " + complemento;
-        }
-
-        texto += ", " + bairro + ", " + cidade + " - " + estado + ", " + "CEP: " + cep;
-
-        return texto;
-
+    public void setLogradouro(String logradouro) {
+        this.logradouro = logradouro;
     }
 
+    public void setNumero(String numero) {
+        this.numero = numero;
+    }
 
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
+    }
+
+    public void setBairro(String bairro) {
+        this.bairro = bairro;
+    }
+
+    public void setCidade(String cidade) {
+        this.cidade = cidade;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public void setCep(String cep) {
+        this.cep = cep;
+    }
 }
