@@ -15,5 +15,4 @@ Diagrama de classes: [docs/Diagrama_Imobiliaria.pdf](docs/Diagrama_Imobiliaria.p
 
 ## Situação
 
-Estrutura criada a partir do diagrama. Os métodos que lançam
-`UnsupportedOperationException("A implementar")` ainda precisam ser programados.
+Estrutura criada, precisa-se programar os métodos, menu principal (possível interface)
