@@ -1,5 +1,8 @@
 package view;
 
+import javax.swing.*;
+import java.awt.GridLayout;
+
 public class MenuPrincipal {
     private final LoginView loginView;
     private final ImovelView imovelView;
@@ -17,7 +20,42 @@ public class MenuPrincipal {
         this.transacaoView = transacaoView;
     }
 
-    public void exibir() {
-        throw new UnsupportedOperationException("A implementar");
+    public void exibir(){
+        JFrame janela = new JFrame("Sistema Imobiliária");
+        janela.setSize(400,400);
+        janela.setLocationRelativeTo(null);
+        janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JLabel titulo = new JLabel("Sistema Imobiliaria", SwingConstants.CENTER);
+
+        JButton buttonImoveis = new JButton("Imóveis");
+        JButton buttonClientes = new JButton("Clientes");
+        JButton buttonFuncionarios = new JButton("Funcionários");
+        JButton buttonFiadores = new JButton("Fiadores");
+        JButton buttonTransacoes = new JButton("Transações");
+        JButton buttonSair = new JButton("Sair");
+
+        buttonImoveis.addActionListener(e -> imovelView.exibir());
+        buttonClientes.addActionListener(e -> clienteView.exibir());
+        buttonFuncionarios.addActionListener(e -> funcionarioView.exibir());
+        buttonFiadores.addActionListener(e -> fiadorView.exibir());
+        buttonTransacoes.addActionListener(e -> transacaoView.exibir(null));
+        buttonSair.addActionListener(e -> System.exit(0));
+
+        JPanel painel = new JPanel(new GridLayout(0, 1, 10, 10));
+
+        painel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        painel.add(titulo);
+        painel.add(buttonImoveis);
+        painel.add(buttonClientes);
+        painel.add(buttonFuncionarios);
+        painel.add(buttonFiadores);
+        painel.add(buttonTransacoes);
+        painel.add(buttonSair);
+
+        janela.add(painel);
+
+        janela.setVisible(true);
     }
 }
