@@ -34,19 +34,28 @@ public class Funcionario {
     }
 
     public double calcularSalarioTotal(double comissoesPeriodo) {
-        throw new UnsupportedOperationException("A implementar");
+        return salarioBase + comissoesPeriodo;
     }
 
     private String criptografarSenha(String senhaPlana) {
+        // cifra de césar = caractere(i) + 3
         throw new UnsupportedOperationException("A implementar");
     }
 
     public void definirSenha(String senhaPlana) throws FuncionarioInvalidoException {
-        throw new UnsupportedOperationException("A implementar");
+        if (senhaPlana == null || senhaPlana.isBlank()){
+            throw new FuncionarioInvalidoException("Senha não pode ser vazia!");
+        }
+        this.senhaCriptografada = senhaPlana;
     }
 
     public void autenticar(String senhaPlana) throws AutenticacaoException {
-        throw new UnsupportedOperationException("A implementar");
+        if (senhaPlana == null || senhaPlana.isBlank()){
+            throw new AutenticacaoException("Senha não pode ser vazia!");
+        }
+        if (!this.senhaCriptografada.equals(senhaPlana)){
+            throw new AutenticacaoException("Senha incorreta!");
+        }
     }
 
     public String getNome() {
