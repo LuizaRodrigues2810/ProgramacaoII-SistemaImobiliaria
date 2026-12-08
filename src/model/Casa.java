@@ -1,7 +1,7 @@
 package model;
-import enums.CategoriaImovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
 
 import java.time.LocalDate;
 import java.util.List;

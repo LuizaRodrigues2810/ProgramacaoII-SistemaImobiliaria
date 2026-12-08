@@ -3,9 +3,9 @@ package controller;
 import dao.FuncionarioDAO;
 import dao.TransacaoDAO;
 import model.Funcionario;
-import exception.AutenticacaoException;
-import exception.FuncionarioDuplicadoException;
-import exception.FuncionarioInvalidoException;
+import model.exception.AutenticacaoException;
+import model.exception.FuncionarioDuplicadoException;
+import model.exception.FuncionarioInvalidoException;
 
 public class FuncionarioController {
     private final FuncionarioDAO funcionarioDAO;

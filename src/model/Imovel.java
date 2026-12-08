@@ -1,9 +1,9 @@
 package model;
 
-import enums.CategoriaImovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
-import exception.StatusImovelException;
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
+import model.exception.StatusImovelException;
 
 import java.time.LocalDate;
 import java.util.List;

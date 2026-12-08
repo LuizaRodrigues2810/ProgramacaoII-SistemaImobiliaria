@@ -1,8 +1,8 @@
 package model;
 
-import enums.CategoriaIMovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -12,11 +12,11 @@ public class Apartamento extends ImovelResidencial{
     private Double valorCondominio;
     private Boolean portaria24Hrs;
 
-    public Apartamento(CategoriaIMovel categoria,
+    public Apartamento(CategoriaImovel categoria,
                        FinalidadeImovel finalidade, SituacaoImovel situacao,
                        LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
-                       Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdSuites,int qtdQuartos,
-                       int qtdSalasEstar,int salasJantar,int vagasGaragem,boolean armarioEmbutido,String descricao) {
+                       Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdSuites, int qtdQuartos,
+                       int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao) {
         super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
                 qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
     }

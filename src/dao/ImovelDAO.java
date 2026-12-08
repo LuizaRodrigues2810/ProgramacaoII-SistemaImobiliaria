@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import model.ClienteProprietario;
 import model.Imovel;
-import enums.CategoriaImovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
 
 public class ImovelDAO {
     private final List<Imovel> imoveis = new ArrayList<>();

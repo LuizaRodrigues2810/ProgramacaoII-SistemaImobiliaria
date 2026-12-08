@@ -1,8 +1,8 @@
 package model;
 
-import enums.CategoriaIMovel;
-import enums.FinalidadeImovel;
-import enums.SituacaoImovel;
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -11,10 +11,10 @@ public class SalaComercial extends Imovel{
     private Integer qtdBanheiros;
     private Integer qtdComodos;
     //FALTA A FICHA
-    public SalaComercial(CategoriaIMovel categoria, FinalidadeImovel finalidade,
+    public SalaComercial(CategoriaImovel categoria, FinalidadeImovel finalidade,
                          SituacaoImovel situacao, LocalDate dataConstrucao,
                          LocalDate dataAnuncio, Double area, Endereco endereco,
-                         Double valorSugerido, List<ClienteProprietario> proprietarios,Integer qtdBanheiros,
+                         Double valorSugerido, List<ClienteProprietario> proprietarios, Integer qtdBanheiros,
                          Integer qtdComodos) {
         super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
         this.qtdBanheiros = qtdBanheiros;

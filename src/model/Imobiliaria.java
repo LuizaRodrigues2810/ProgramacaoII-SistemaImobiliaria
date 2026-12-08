@@ -1,8 +1,7 @@
 package model;
 
-import enums.SituacaoImovel;
-import exception.ImovelInvalidoException;
-import exception.StatusImovelException;
+import model.enums.SituacaoImovel;
+import model.exception.ImovelInvalidoException;
 
 import java.util.List;
 
