@@ -32,11 +32,26 @@ public class Transacao {
     }
 
     public void calcularRepasses(double percImobiliaria) throws TransacaoInvalidaException {
-        throw new UnsupportedOperationException("A implementar");
+        if (valorReal <= 0){
+            throw new TransacaoInvalidaException("Valor real deve ser maior que zero!");
+        }
+        if (funcionario == null){
+            throw new TransacaoInvalidaException("Funcionário responsável é obrigatório!");
+        }
+        if (percImobiliaria <= 0 || percImobiliaria > 1){
+            throw new TransacaoInvalidaException("Taxa da imobiliária inválida!");
+        }
+        if (funcionario.getPercentualComissao()< 0 || funcionario.getPercentualComissao()> percImobiliaria){
+            throw new TransacaoInvalidaException("Comissão do funcionário não pode superar a taxa da imobiliária!");
+        }
+        this.comissaoFuncionario = valorReal * funcionario.getPercentualComissao();
+        this.valorImobiliaria = (valorReal * percImobiliaria) - this.comissaoFuncionario;
     }
 
     public void validarFormaPagamento() throws TransacaoInvalidaException {
-        throw new UnsupportedOperationException("A implementar");
+        if (this.formaPagamento == null){
+            throw new TransacaoInvalidaException("Forma de pagamento não definida!");
+        }
     }
 
     public int getNroContrato() {
