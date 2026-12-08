@@ -1,8 +1,8 @@
 package model;
 
 import java.time.LocalDate;
-import model.enums.FormaPagamento;
-import model.exception.TransacaoInvalidaException;
+import enums.FormaPagamento;
+import exception.TransacaoInvalidaException;
 
 public class Transacao {
     private static int contadorContratos;

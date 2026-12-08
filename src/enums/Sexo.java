@@ -1,4 +1,4 @@
-package model.enums;
+package enums;
 
 public enum Sexo {
     FEMININO("Feminino"),

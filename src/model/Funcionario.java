@@ -1,8 +1,8 @@
 package model;
 
 import java.time.LocalDate;
-import model.exception.AutenticacaoException;
-import model.exception.FuncionarioInvalidoException;
+import exception.AutenticacaoException;
+import exception.FuncionarioInvalidoException;
 
 public class Funcionario {
     private String nome;

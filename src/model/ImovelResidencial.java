@@ -1,6 +1,6 @@
 package model;
 
-import enums.CategoriaIMovel;
+import enums.CategoriaImovel;
 import enums.FinalidadeImovel;
 import enums.SituacaoImovel;
 
@@ -16,7 +16,7 @@ public abstract class ImovelResidencial extends Imovel {
     private Boolean armarioEmbutido;
     private String descricao;
     //FALTA FORMATAR OS COMODOS
-    protected ImovelResidencial(CategoriaIMovel categoria,
+    protected ImovelResidencial(CategoriaImovel categoria,
                              FinalidadeImovel finalidade, SituacaoImovel situacao,
                              LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
                              Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdSuites,int qtdQuartos,

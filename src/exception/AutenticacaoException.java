@@ -1,4 +1,4 @@
-package model.exception;
+package exception;
 
 public class AutenticacaoException extends ImobiliariaException {
     public AutenticacaoException(String mensagem) {

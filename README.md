@@ -6,7 +6,7 @@ Projeto de Programação II (SI-2026), UNIFESSPA.
 
 | Pacote | Conteúdo |
 |---|---|
-| `model` | classes do domínio (`model.enums` e `model.exception`) |
+| `model` | classes do domínio (`enums` e `exception`) |
 | `dao` | armazenamento em memória |
 | `controller` | operações do sistema |
 | `view` | telas e menus |

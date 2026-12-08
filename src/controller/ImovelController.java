@@ -4,11 +4,11 @@ import dao.ImovelDAO;
 import java.util.List;
 import model.ClienteProprietario;
 import model.Imovel;
-import model.enums.CategoriaImovel;
-import model.enums.FinalidadeImovel;
-import model.enums.SituacaoImovel;
-import model.exception.ImovelInvalidoException;
-import model.exception.StatusImovelInvalidoException;
+import enums.CategoriaImovel;
+import enums.FinalidadeImovel;
+import enums.SituacaoImovel;
+import exception.ImovelInvalidoException;
+import exception.StatusImovelInvalidoException;
 
 public class ImovelController {
     private final ImovelDAO imovelDAO;

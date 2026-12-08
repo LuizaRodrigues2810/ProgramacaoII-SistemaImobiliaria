@@ -1,16 +1,15 @@
 package model;
 
-import enums.CategoriaIMovel;
+import enums.CategoriaImovel;
 import enums.FinalidadeImovel;
 import enums.SituacaoImovel;
 import exception.StatusImovelException;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Locale;
 
 public abstract class Imovel {
-    protected CategoriaIMovel categoria;
+    protected CategoriaImovel categoria;
     private FinalidadeImovel finalidade;
     private SituacaoImovel situacao;
     private LocalDate dataConstrucao;
@@ -20,7 +19,7 @@ public abstract class Imovel {
     private Double valorSugerido;
     private List<ClienteProprietario> proprietarios;
     //ESTA OK
-    public Imovel(CategoriaIMovel categoria, FinalidadeImovel finalidade,
+    public Imovel(CategoriaImovel categoria, FinalidadeImovel finalidade,
                   SituacaoImovel situacao, LocalDate dataConstrucao,
                   LocalDate dataAnuncio, Double area, Endereco endereco,
                   Double valorSugerido, List<ClienteProprietario> proprietarios) {
@@ -38,7 +37,7 @@ public abstract class Imovel {
     //precisa criar construtor, getters e setters
 
 
-    public CategoriaIMovel getCategoria() {
+    public CategoriaImovel getCategoria() {
         return categoria;
     }
 

@@ -1,4 +1,4 @@
-package model.exception;
+package exception;
 
 public class ImovelInvalidoException extends ImobiliariaException {
     public ImovelInvalidoException(String mensagem) {

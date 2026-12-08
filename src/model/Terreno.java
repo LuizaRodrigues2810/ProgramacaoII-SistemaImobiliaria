@@ -1,6 +1,6 @@
 package model;
 
-import enums.CategoriaIMovel;
+import enums.CategoriaImovel;
 import enums.FinalidadeImovel;
 import enums.SituacaoImovel;
 
@@ -13,9 +13,9 @@ public class Terreno extends Imovel{
     private Double comprimento;
     private Boolean acliveDeclive;
 
-    public Terreno(CategoriaIMovel categoria, FinalidadeImovel finalidade, SituacaoImovel situacao, LocalDate dataConstrucao,
+    public Terreno(CategoriaImovel categoria, FinalidadeImovel finalidade, SituacaoImovel situacao, LocalDate dataConstrucao,
                    LocalDate dataAnuncio, Double area, Endereco endereco, Double valorSugerido,
-                   List<ClienteProprietario> proprietarios,Double largura,Double comprimento,Boolean acliveDeclive) {
+                   List<ClienteProprietario> proprietarios, Double largura, Double comprimento, Boolean acliveDeclive) {
         super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
         this.acliveDeclive = acliveDeclive;
         this.comprimento = comprimento;

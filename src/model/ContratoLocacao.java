@@ -2,8 +2,8 @@ package model;
 
 import java.time.LocalDate;
 import java.util.List;
-import model.enums.FormaPagamento;
-import model.exception.TransacaoInvalidaException;
+import enums.FormaPagamento;
+import exception.TransacaoInvalidaException;
 
 public class ContratoLocacao extends Transacao {
     private List<Fiador> fiadores;

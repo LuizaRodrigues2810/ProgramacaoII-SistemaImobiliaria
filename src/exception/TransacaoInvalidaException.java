@@ -1,4 +1,4 @@
-package model.exception;
+package exception;
 
 public class TransacaoInvalidaException extends ImobiliariaException {
     public TransacaoInvalidaException(String mensagem) {

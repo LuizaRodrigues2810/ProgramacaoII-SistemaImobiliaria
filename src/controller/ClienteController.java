@@ -4,7 +4,7 @@ import dao.ClienteDAO;
 import java.util.List;
 import model.Cliente;
 import model.Endereco;
-import model.exception.ClienteDuplicadoException;
+import exception.ClienteDuplicadoException;
 
 public class ClienteController {
     private final ClienteDAO clienteDAO;

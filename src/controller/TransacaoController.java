@@ -2,8 +2,8 @@ package controller;
 
 import dao.TransacaoDAO;
 import model.Transacao;
-import model.exception.StatusImovelInvalidoException;
-import model.exception.TransacaoInvalidaException;
+import exception.StatusImovelInvalidoException;
+import exception.TransacaoInvalidaException;
 
 public class TransacaoController {
     private final TransacaoDAO transacaoDAO;

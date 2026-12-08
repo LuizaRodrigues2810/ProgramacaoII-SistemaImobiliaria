@@ -1,8 +1,8 @@
 package model;
 
 import java.util.List;
-import model.enums.Sexo;
-import model.enums.EstadoCivil;
+import enums.Sexo;
+import enums.EstadoCivil;
 
 public class ClienteProprietario extends Cliente {
 
