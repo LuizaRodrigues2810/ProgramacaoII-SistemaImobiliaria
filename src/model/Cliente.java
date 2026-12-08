@@ -1,6 +1,8 @@
 package model;
 
 import java.util.List;
+import model.enums.Sexo;
+import model.enums.EstadoCivil;
 
 public abstract class Cliente {
     private String cpf;
@@ -8,31 +10,31 @@ public abstract class Cliente {
     private Endereco endereco;
     private List<String> telefones;
     private String email;
-    private String sexo;
-    private String estadoCivil;
+    private Sexo sexo;
+    private EstadoCivil estadoCivil;
     private String profissao;
 
-    public Cliente(String cpf,String nome,Endereco endereco,List<String> telefones,String email,
-                   String sexo,String estadoCivil,String profissao){
+    protected Cliente(String cpf, String nome, Endereco endereco, List<String> telefones, String email, Sexo sexo, EstadoCivil estadoCivil, String profissao) {
         this.cpf = cpf;
         this.nome = nome;
         this.endereco = endereco;
-        this.email = email;
         this.telefones = telefones;
+        this.email = email;
         this.sexo = sexo;
         this.estadoCivil = estadoCivil;
         this.profissao = profissao;
     }
+
+    public void adicionarTelefone(String telefone) {
+        throw new UnsupportedOperationException("A implementar");
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
     public String getNome() {
         return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
     }
 
     public Endereco getEndereco() {
@@ -43,52 +45,47 @@ public abstract class Cliente {
         return telefones;
     }
 
-    public void setTelefones(List<String> telefones) {
-        this.telefones = telefones;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public Sexo getSexo() {
+        return sexo;
     }
 
-    public String getEstadoCivil() {
+    public EstadoCivil getEstadoCivil() {
         return estadoCivil;
-    }
-
-    public void setEstadoCivil(String estadoCivil) {
-        this.estadoCivil = estadoCivil;
     }
 
     public String getProfissao() {
         return profissao;
     }
 
-    public void setProfissao(String profissao) {
-        this.profissao = profissao;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
-    public void setSexo(String sexo) {
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
+    }
+
+    public void setTelefones(List<String> telefones) {
+        this.telefones = telefones;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setSexo(Sexo sexo) {
         this.sexo = sexo;
     }
 
-    public String getSexo() {
-        return sexo;
+    public void setEstadoCivil(EstadoCivil estadoCivil) {
+        this.estadoCivil = estadoCivil;
     }
-    //criar o construtor, getters e setters
 
-    public void adicionarTelefone(String numero){
-        telefones.add(numero);
+    public void setProfissao(String profissao) {
+        this.profissao = profissao;
     }
 }

@@ -5,31 +5,32 @@ public class Fiador {
     private String cpf;
     private String telefone;
     private Endereco endereco;
-    public Fiador(String nome,String cpf,String telefone,Endereco endereco){
+
+    public Fiador(String nome, String cpf, String telefone, Endereco endereco) {
         this.nome = nome;
         this.cpf = cpf;
         this.telefone = telefone;
         this.endereco = endereco;
     }
 
-    public Endereco getEndereco() {
-        return endereco;
+    public boolean validarDados() {
+        throw new UnsupportedOperationException("A implementar");
     }
 
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
+    public String getNome() {
+        return nome;
     }
 
     public String getCpf() {
         return cpf;
     }
 
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
+    public String getTelefone() {
+        return telefone;
     }
 
-    public String getNome() {
-        return nome;
+    public Endereco getEndereco() {
+        return endereco;
     }
 
     public void setNome(String nome) {
@@ -40,16 +41,7 @@ public class Fiador {
         this.telefone = telefone;
     }
 
-    public String getTelefone() {
-        return telefone;
-    }
-
-    //criar o construtor, getters e setters
-    public Boolean validarDados(){
-        if(nome == null || telefone == null || cpf == null || endereco == null){
-            return false;
-
-        }
-        return true;
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
     }
 }
