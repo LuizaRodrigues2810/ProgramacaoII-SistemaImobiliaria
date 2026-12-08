@@ -6,19 +6,30 @@ import enums.SituacaoImovel;
 
 import java.time.LocalDate;
 import java.util.List;
-
+//ESTA OK
 public class Apartamento extends ImovelResidencial{
     private Integer andar;
     private Double valorCondominio;
     private Boolean portaria24Hrs;
 
-    public Apartamento(CategoriaIMovel categoria, FinalidadeImovel finalidade,
-                       SituacaoImovel situacao, LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
-                       Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,Boolean portaria24Hrs,
-                       Double valorCondominio,Integer andar) {
-        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
+    public Apartamento(CategoriaIMovel categoria,
+                       FinalidadeImovel finalidade, SituacaoImovel situacao,
+                       LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
+                       Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdSuites,int qtdQuartos,
+                       int qtdSalasEstar,int salasJantar,int vagasGaragem,boolean armarioEmbutido,String descricao) {
+        super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
+                qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
+    }
+
+    public void setAndar(Integer andar) {
         this.andar = andar;
+    }
+
+    public void setValorCondominio(Double valorCondominio) {
         this.valorCondominio = valorCondominio;
+    }
+
+    public void setPortaria24Hrs(Boolean portaria24Hrs) {
         this.portaria24Hrs = portaria24Hrs;
     }
 
@@ -43,5 +54,16 @@ public class Apartamento extends ImovelResidencial{
 
     }
     @Override
-    public Boolean validarCaracteristicas(){}
+    public boolean validarCaracteristicas(){
+        if(!super.validarCaracteristicas()) {
+            return false;
+        }
+        if(getAndar() == null || getAndar() <0){
+            return false;
+        }
+        if (getValorCondominio() == null || getValorCondominio() < 0) {
+            return false;
+        }
+        return true;
+    }
 }

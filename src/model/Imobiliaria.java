@@ -1,5 +1,9 @@
 package model;
 
+import enums.SituacaoImovel;
+import exception.ImovelInvalidoException;
+import exception.StatusImovelException;
+
 import java.util.List;
 
 public class Imobiliaria {
@@ -71,8 +75,26 @@ public class Imobiliaria {
     }
     //precisa criar o construtor, getters e setters
 
-    public void cadastrarImovel (){
-
+    public void cadastrarImovel (Imovel imovel) throws ImovelInvalidoException {
+        if(imovel == null){
+            throw new ImovelInvalidoException("Imovel não informado");
+        }
+        if(imovel.getSituacao() != SituacaoImovel.DISPONIVEL){
+            throw new ImovelInvalidoException("Status do imovel inválido");
+        }
+        if(imovel.getDataAnuncio() == null){
+            throw new ImovelInvalidoException("Data do anúncio inválida");
+        }
+        if(imovel.getValorSugerido() == null || imovel.getValorSugerido() <=0){
+            throw new ImovelInvalidoException("Valor sugerido para o imovel é inválido");
+        }
+        if(imovel.getProprietarios() == null || imovel.getProprietarios().isEmpty()){
+            throw new ImovelInvalidoException("Proprietarios inexistentes");
+        }
+        if(!imovel.validarCaracteristicas()){
+            throw new ImovelInvalidoException("Caracteristicas inseridas inválidas");
+        }
+        ImovelDAO.cadastrar(imovel);
     }
     public List<Imovel> filtrarImoveis(){
 

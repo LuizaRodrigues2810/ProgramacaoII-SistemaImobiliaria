@@ -15,12 +15,21 @@ public abstract class ImovelResidencial extends Imovel {
     private Integer vagasGaragem;
     private Boolean armarioEmbutido;
     private String descricao;
-
-    public ImovelResidencial(CategoriaIMovel categoria, FinalidadeImovel finalidade, SituacaoImovel situacao, LocalDate dataConstrucao, LocalDate dataAnuncio, Double area, Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios) {
+    //FALTA FORMATAR OS COMODOS
+    protected ImovelResidencial(CategoriaIMovel categoria,
+                             FinalidadeImovel finalidade, SituacaoImovel situacao,
+                             LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
+                             Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdSuites,int qtdQuartos,
+                             int qtdSalasEstar,int salasJantar,int vagasGaragem,boolean armarioEmbutido,String descricao) {
         super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
-
+        this.qtdQuartos = qtdQuartos;
+        this.qtdSuites = qtdSuites;
+        this.qtdSalasEstar = qtdSalasEstar;
+        this.vagasGaragem = vagasGaragem;
+        this.qtdSalasJantar = salasJantar;
+        this.armarioEmbutido = armarioEmbutido;
+        this.descricao = descricao;
     }
-
     public Boolean getArmarioEmbutido() {
         return armarioEmbutido;
     }
@@ -84,10 +93,31 @@ public abstract class ImovelResidencial extends Imovel {
                 "\nSalas de estar: " + getQtdSalasEstar() +
                 "\nSalas de jantar: " + getQtdSalasJantar() +
                 "\nVagas de garagem: " + getVagasGaragem() +
-                "\nArmários embutidos: " + getVagasGaragem() +
+                "\nArmários embutidos: " + getArmarioEmbutido() +
                 "\nDescrição: " + getDescricao();
     }
     //precisa criar construtor, getters e setters
 
-    public String formatarComodosResidenciais(){}
+    public String formatarComodosResidenciais(){
+        return "";
+    }
+    @Override
+    public boolean validarCaracteristicas(){
+        if(!super.validarCaracteristicas()) {
+            return false;
+        }
+        if(getArea()==null || getArea()<=0){
+            return false;
+        }
+        if(getQtdQuartos()==null || getQtdQuartos() < 1){
+            return false;
+        }
+        if(getQtdSuites()==null||getQtdSuites()<0){
+            return false;
+        }
+        if(getVagasGaragem()==null||getVagasGaragem()<0){
+            return false;
+        }
+        return true;
+    }
 }

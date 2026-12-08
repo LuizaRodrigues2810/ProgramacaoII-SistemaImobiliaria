@@ -10,7 +10,7 @@ import java.util.List;
 public class SalaComercial extends Imovel{
     private Integer qtdBanheiros;
     private Integer qtdComodos;
-
+    //FALTA A FICHA
     public SalaComercial(CategoriaIMovel categoria, FinalidadeImovel finalidade,
                          SituacaoImovel situacao, LocalDate dataConstrucao,
                          LocalDate dataAnuncio, Double area, Endereco endereco,
@@ -29,6 +29,13 @@ public class SalaComercial extends Imovel{
         return qtdComodos;
     }
 
+    public void setQtdBanheiros(Integer qtdBanheiros) {
+        this.qtdBanheiros = qtdBanheiros;
+    }
+
+    public void setQtdComodos(Integer qtdComodos) {
+        this.qtdComodos = qtdComodos;
+    }
     //criar o construtor, getters e setters
     @Override
     public String gerarFichaDetalhada(){
@@ -37,5 +44,23 @@ public class SalaComercial extends Imovel{
                 "\n Quantidade de comodos:"+getQtdComodos();
     }
     @Override
-    public Boolean validarCaracteristicas(){}
+    public boolean validarCaracteristicas(){
+        if (!super.validarCaracteristicas()) {
+            return false;
+        }
+
+        if (getArea() == null || getArea() <= 0) {
+            return false;
+        }
+
+        if (getQtdComodos() == null || getQtdComodos() < 1) {
+            return false;
+        }
+
+        if (getQtdBanheiros() == null || getQtdBanheiros() < 1) {
+            return false;
+        }
+
+        return true;
+    }
 }
