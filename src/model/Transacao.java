@@ -4,11 +4,11 @@ import java.time.LocalDate;
 import model.enums.FormaPagamento;
 import model.exception.TransacaoInvalidaException;
 
-public class Transacao {
+public abstract class Transacao {
     private static int contadorContratos;
     private int nroContrato;
-    private double valorImobiliaria;
-    private double comissaoFuncionario;
+    protected double valorImobiliaria;
+    protected double comissaoFuncionario;
     private LocalDate dataTransacao;
     private double valorReal;
     private FormaPagamento formaPagamento;
@@ -16,28 +16,46 @@ public class Transacao {
     private ClienteUsuario clienteUsuario;
     private Funcionario funcionario;
 
-    public Transacao(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento, Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario) {
+    protected Transacao(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento,
+                        Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario) throws
+            TransacaoInvalidaException {
+        if(dataTransacao == null){
+            throw new TransacaoInvalidaException("A data da transação não pode ser nula.");
+        }
+        if(valorReal <= 0){
+            throw new TransacaoInvalidaException("O valor real da transação não pode ser menor ou igual a zero");
+        }
+        if(formaPagamento == null){
+            throw new TransacaoInvalidaException("A forma de pagamento não pode ser nula.");
+        }
+        if(imovel == null){
+            throw new TransacaoInvalidaException("O imóvel não pode ser nulo.");
+        }
+        if(clienteUsuario == null){
+            throw new TransacaoInvalidaException("O cliente usuário não pode ser nulo.");
+        }
+        if(funcionario == null){
+            throw new TransacaoInvalidaException("O funcionário não pode ser nulo.");
+        }
         this.dataTransacao = dataTransacao;
         this.valorReal = valorReal;
         this.formaPagamento = formaPagamento;
         this.imovel = imovel;
         this.clienteUsuario = clienteUsuario;
         this.funcionario = funcionario;
+
+        atribuirNumeroContrato();
     }
 
     public void atribuirNumeroContrato() {
-        if (nroContrato == 0) {
+        if (this.nroContrato == 0) {
             nroContrato = ++contadorContratos;
         }
     }
 
-    public void calcularRepasses(double percImobiliaria) throws TransacaoInvalidaException {
-        throw new UnsupportedOperationException("A implementar");
-    }
+    public abstract void calcularRepasses(double percImobiliaria);
 
-    public void validarFormaPagamento() throws TransacaoInvalidaException {
-        throw new UnsupportedOperationException("A implementar");
-    }
+    public abstract void validarFormaPagamento() throws TransacaoInvalidaException;
 
     public int getNroContrato() {
         return nroContrato;
