@@ -16,12 +16,11 @@ public abstract class ImovelResidencial extends Imovel {
     private Boolean armarioEmbutido;
     private String descricao;
 
-    protected ImovelResidencial(CategoriaImovel categoria,
-                             FinalidadeImovel finalidade, SituacaoImovel situacao,
+    protected ImovelResidencial(FinalidadeImovel finalidade, SituacaoImovel situacao,
                              LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
                              Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdSuites,int qtdQuartos,
                              int qtdSalasEstar,int salasJantar,int vagasGaragem,boolean armarioEmbutido,String descricao) {
-        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
+        super(finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
         this.qtdQuartos = qtdQuartos;
         this.qtdSuites = qtdSuites;
         this.qtdSalasEstar = qtdSalasEstar;

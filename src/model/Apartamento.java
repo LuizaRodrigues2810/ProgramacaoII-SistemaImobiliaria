@@ -18,8 +18,9 @@ public class Apartamento extends ImovelResidencial{
                        Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdSuites, int qtdQuartos,
                        int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao,
                        Integer andar,Double valorCondominio, Boolean portaria24Hrs) {
-        super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
+        super(finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
                 qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
+        this.categoria = CategoriaImovel.APARTAMENTO;
         this.andar = andar;
         this.valorCondominio = valorCondominio;
         this.portaria24Hrs = portaria24Hrs;

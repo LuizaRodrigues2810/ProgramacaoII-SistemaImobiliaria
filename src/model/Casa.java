@@ -12,8 +12,9 @@ public class Casa extends ImovelResidencial{
                 LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
                 Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdSuites, int qtdQuartos,
                 int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao) {
-        super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
+        super(finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
                 qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
+        this.categoria = CategoriaImovel.CASA;
     }
     @Override
     public String gerarFichaDetalhada(){

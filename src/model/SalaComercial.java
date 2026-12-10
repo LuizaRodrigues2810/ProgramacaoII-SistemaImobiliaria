@@ -16,7 +16,8 @@ public class SalaComercial extends Imovel{
                          LocalDate dataAnuncio, Double area, Endereco endereco,
                          Double valorSugerido, List<ClienteProprietario> proprietarios, Integer qtdBanheiros,
                          Integer qtdComodos) {
-        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
+        super(finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
+        this.categoria = CategoriaImovel.SALA_COMERCIAL;
         this.qtdBanheiros = qtdBanheiros;
         this.qtdComodos = qtdComodos;
     }

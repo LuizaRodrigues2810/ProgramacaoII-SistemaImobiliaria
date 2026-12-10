@@ -20,18 +20,28 @@ public abstract class Imovel {
     private Endereco endereco;
     private Double valorSugerido;
     private List<ClienteProprietario> proprietarios;
-  
-    public Imovel(CategoriaImovel categoria, FinalidadeImovel finalidade,
+
+    protected Imovel(FinalidadeImovel finalidade,
                   SituacaoImovel situacao, LocalDate dataConstrucao,
                   LocalDate dataAnuncio, Double area, Endereco endereco,
                   Double valorSugerido, List<ClienteProprietario> proprietarios) {
-
         this.codigo = proximoCodigo++;
-        this.categoria = categoria;
         this.finalidade = finalidade;
-        this.situacao = situacao;
+
+        if (situacao != null) {
+            this.situacao = situacao;
+        } else {
+            this.situacao = SituacaoImovel.DISPONIVEL;
+        }
+
         this.dataConstrucao = dataConstrucao;
-        this.dataAnuncio = dataAnuncio;
+
+        if (dataAnuncio != null) {
+            this.dataAnuncio = dataAnuncio;
+        } else {
+            this.dataAnuncio = LocalDate.now();
+        }
+
         this.area = area;
         this.endereco = endereco;
         this.valorSugerido = valorSugerido;

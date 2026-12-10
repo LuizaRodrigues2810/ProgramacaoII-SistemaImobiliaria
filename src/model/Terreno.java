@@ -3,26 +3,28 @@ package model;
 import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
-
 import java.time.LocalDate;
 import java.util.List;
 
 public class Terreno extends Imovel{
-    private Double largura;
-    private Double comprimento;
-    private Boolean acliveDeclive;
+    private double largura;
+    private double comprimento;
+    private boolean possuiAcliveDeclive;
 
-    public Terreno(CategoriaImovel categoria, FinalidadeImovel finalidade, SituacaoImovel situacao, LocalDate dataConstrucao,
-                   LocalDate dataAnuncio, Double area, Endereco endereco, Double valorSugerido,
-                   List<ClienteProprietario> proprietarios, Double largura, Double comprimento, Boolean acliveDeclive) {
-        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
-        this.acliveDeclive = acliveDeclive;
-        this.comprimento = comprimento;
+    public Terreno(FinalidadeImovel finalidade,
+                   Double area, Endereco endereco, Double valorSugerido,
+                   List<ClienteProprietario> proprietarios,
+                   double largura, double comprimento, boolean possuiAcliveDeclive) {
+        super(finalidade, SituacaoImovel.DISPONIVEL,
+                null, LocalDate.now(), area, endereco, valorSugerido, proprietarios);
+        this.categoria = CategoriaImovel.TERRENO;
         this.largura = largura;
+        this.comprimento = comprimento;
+        this.possuiAcliveDeclive = possuiAcliveDeclive;
     }
 
-    public Boolean getAcliveDeclive() {
-        return acliveDeclive;
+    public Boolean getPossuiAcliveDeclive() {
+        return possuiAcliveDeclive;
     }
 
     public Double getComprimento() {
@@ -33,15 +35,15 @@ public class Terreno extends Imovel{
         return largura;
     }
 
-    public void setAcliveDeclive(Boolean acliveDeclive) {
-        this.acliveDeclive = acliveDeclive;
+    public void setAcliveDeclive(boolean acliveDeclive) {
+        this.possuiAcliveDeclive = acliveDeclive;
     }
 
-    public void setComprimento(Double comprimento) {
+    public void setComprimento(double comprimento) {
         this.comprimento = comprimento;
     }
 
-    public void setLargura(Double largura) {
+    public void setLargura(double largura) {
         this.largura = largura;
     }
 
@@ -51,7 +53,7 @@ public class Terreno extends Imovel{
         return super.gerarFichaDetalhada() +
                 "\nLargura: " + getLargura() +
                 "\nComprimento: " + getComprimento() +
-                "\nAclive / Declive: " + getAcliveDeclive();
+                "\nAclive / Declive: " + getPossuiAcliveDeclive();
 
     }
     @Override
@@ -65,7 +67,7 @@ public class Terreno extends Imovel{
         if (getComprimento() == null || getComprimento() <= 0) {
             return false;
         }
-        if (getAcliveDeclive() == null) {
+        if (getPossuiAcliveDeclive() == null) {
             return false;
         }
         if (Math.abs(getArea() - (getLargura() * getComprimento())) > 0.01) {
