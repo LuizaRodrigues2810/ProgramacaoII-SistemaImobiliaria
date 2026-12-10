@@ -15,7 +15,7 @@ public abstract class ImovelResidencial extends Imovel {
     private Integer vagasGaragem;
     private Boolean armarioEmbutido;
     private String descricao;
-    //FALTA FORMATAR OS COMODOS
+
     protected ImovelResidencial(CategoriaImovel categoria,
                              FinalidadeImovel finalidade, SituacaoImovel situacao,
                              LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
@@ -103,19 +103,16 @@ public abstract class ImovelResidencial extends Imovel {
     }
     @Override
     public boolean validarCaracteristicas(){
-        if(!super.validarCaracteristicas()) {
+        if (!super.validarCaracteristicas()) {
             return false;
         }
-        if(getArea()==null || getArea()<=0){
+        if (getQtdQuartos() == null || getQtdQuartos() < 1) {
             return false;
         }
-        if(getQtdQuartos()==null || getQtdQuartos() < 1){
+        if (getQtdSuites() == null || getQtdSuites() < 0) {
             return false;
         }
-        if(getQtdSuites()==null||getQtdSuites()<0){
-            return false;
-        }
-        if(getVagasGaragem()==null||getVagasGaragem()<0){
+        if (getVagasGaragem() == null || getVagasGaragem() < 0) {
             return false;
         }
         return true;

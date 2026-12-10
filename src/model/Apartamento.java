@@ -16,9 +16,13 @@ public class Apartamento extends ImovelResidencial{
                        FinalidadeImovel finalidade, SituacaoImovel situacao,
                        LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
                        Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdSuites, int qtdQuartos,
-                       int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao) {
+                       int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao,
+                       Integer andar,Double valorCondominio, Boolean portaria24Hrs) {
         super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
                 qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
+        this.andar = andar;
+        this.valorCondominio = valorCondominio;
+        this.portaria24Hrs = portaria24Hrs;
     }
 
     public void setAndar(Integer andar) {
@@ -44,8 +48,6 @@ public class Apartamento extends ImovelResidencial{
     public Integer getAndar() {
         return andar;
     }
-
-    //criar o construtor, getters e setters
     @Override
     public String gerarFichaDetalhada(){
         return "\nAndar:"+getAndar()+
@@ -55,10 +57,10 @@ public class Apartamento extends ImovelResidencial{
     }
     @Override
     public boolean validarCaracteristicas(){
-        if(!super.validarCaracteristicas()) {
+        if (!super.validarCaracteristicas()) {
             return false;
         }
-        if(getAndar() == null || getAndar() <0){
+        if (getAndar() == null || getAndar() < 0) {
             return false;
         }
         if (getValorCondominio() == null || getValorCondominio() < 0) {

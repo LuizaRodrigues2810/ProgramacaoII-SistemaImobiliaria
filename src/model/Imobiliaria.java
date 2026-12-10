@@ -6,8 +6,8 @@ import model.exception.ImovelInvalidoException;
 import java.util.List;
 
 public class Imobiliaria {
-    public static final Double Taxa_Imobiliaria_Venda = 0.06;
-    public static final Double Taxa_Imobiliaria_Locacao = 0.10;
+    public static final Double TAXA_IMOBILIARIA_VENDA = 0.06;
+    public static final Double TAXA_IMOBILIARIA_LOCACAO = 0.10;
     private String nome;
     private List<Imovel> imoveis;
     private List<Cliente> clientes;

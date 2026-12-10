@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class Terreno extends Imovel{
-    //RESTA APENAS FAZER A FICHA
     private Double largura;
     private Double comprimento;
     private Boolean acliveDeclive;
@@ -49,23 +48,27 @@ public class Terreno extends Imovel{
     //criar o construtor, getters e setters
     @Override
     public String gerarFichaDetalhada(){
-        return "";
+        return super.gerarFichaDetalhada() +
+                "\nLargura: " + getLargura() +
+                "\nComprimento: " + getComprimento() +
+                "\nAclive / Declive: " + getAcliveDeclive();
+
     }
     @Override
     public boolean validarCaracteristicas(){
-        if(!super.validarCaracteristicas()){
+        if (!super.validarCaracteristicas()) {
             return false;
         }
-        if(getArea() == null || getArea() <=0){
+        if (getLargura() == null || getLargura() <= 0) {
             return false;
         }
-        if(getLargura() <=0){
+        if (getComprimento() == null || getComprimento() <= 0) {
             return false;
         }
-        if(getComprimento() <=0){
+        if (getAcliveDeclive() == null) {
             return false;
         }
-        if(Math.abs(getArea() - getLargura()*getComprimento())>0.01){
+        if (Math.abs(getArea() - (getLargura() * getComprimento())) > 0.01) {
             return false;
         }
         return true;

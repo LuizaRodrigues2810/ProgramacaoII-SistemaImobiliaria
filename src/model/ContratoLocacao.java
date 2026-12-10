@@ -1,57 +1,84 @@
 package model;
 
-import java.time.LocalDate;
-import java.util.List;
 import model.enums.FormaPagamento;
+import model.enums.SituacaoImovel;
+import model.exception.StatusImovelInvalidoException;
 import model.exception.TransacaoInvalidaException;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 public class ContratoLocacao extends Transacao {
+
     private List<Fiador> fiadores;
     private List<Indicacao> indicacoes;
 
-    public ContratoLocacao(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento, Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario, List<Fiador> fiadores, List<Indicacao> indicacoes) {
+    public ContratoLocacao(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento,
+                           Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario,
+                           List<Fiador> fiadores, List<Indicacao> indicacoes) throws StatusImovelInvalidoException,
+            TransacaoInvalidaException {
         super(dataTransacao, valorReal, formaPagamento, imovel, clienteUsuario, funcionario);
-        this.fiadores = fiadores;
-        this.indicacoes = indicacoes;
+        if (fiadores != null) {
+            this.fiadores = new ArrayList<>(fiadores);
+        } else {
+            this.fiadores = new ArrayList<>();
+        }
+
+        if (indicacoes != null) {
+            this.indicacoes = new ArrayList<>(indicacoes);
+        } else {
+            this.indicacoes = new ArrayList<>();
+        }
+
+        validarFormaPagamento();
+        validarGarantiasLocacao();
+        calcularRepasses(Imobiliaria.TAXA_IMOBILIARIA_LOCACAO);
+
+        getImovel().alterarSituacao(SituacaoImovel.LOCADO);
     }
 
-    public void validarGarantiasLocacao() throws TransacaoInvalidaException {
-        if (this.fiadores == null || this.fiadores.size() < 1){
-            throw new TransacaoInvalidaException("Para alugar um imóvel, informe pelo menos 1 fiador!");
-        }
-        for (Fiador f : this.fiadores){
-            if (f == null || f.getNome() == null|| f.getNome().isBlank()|| f.getCpf() == null || f.getCpf().isBlank()){
-                throw new TransacaoInvalidaException("Preencha corretamente o nome e o CPF do fiador!");
-            }
-        }
-        if (this.indicacoes == null || this.indicacoes.size() < 2){
-            throw new TransacaoInvalidaException("Para alugar um imóvel, informe pelo menos 2 indicações!");
-        }
-        for (Indicacao ind : this.indicacoes){
-            if (ind == null || ind.getNome() == null || ind.getNome().isBlank() || ind.getTelefone() == null || ind.getTelefone().isBlank()){
-                throw new TransacaoInvalidaException("Preencha corretamente o nome e o telefone de cada indicação!");
-            }
+    public void validarGarantiasLocacao() {
+        boolean temFiador = fiadores != null && !fiadores.isEmpty();
+        boolean temDuasIndicacoes = indicacoes != null && indicacoes.size() >= 2;
+
+        if (!temFiador && !temDuasIndicacoes) {
+            throw new IllegalArgumentException(
+                    "A locação exige pelo menos um fiador ou no mínimo duas indicações."
+            );
         }
     }
 
     @Override
     public void validarFormaPagamento() throws TransacaoInvalidaException {
-        super.validarFormaPagamento();
-        if (getFormaPagamento() == FormaPagamento.FINANCIAMENTO){
-            throw new TransacaoInvalidaException("A opção de financiamento não pode ser usada para aluguel!");
+        if (getFormaPagamento() == null) {
+            throw new TransacaoInvalidaException("Forma de pagamento obrigatória para locação.");
         }
+
+        switch (getFormaPagamento()) {
+            case FINANCIAMENTO:
+                throw new TransacaoInvalidaException("A locação não aceita financiamento.");
+            default:
+                break;
+        }
+    }
+
+    @Override
+    public void calcularRepasses(double percImobiliaria) {
+        this.valorImobiliaria = getValorReal() * percImobiliaria;
+        this.comissaoFuncionario = getValorReal() * getFuncionario().getPercentualComissao();
     }
 
     public List<Fiador> getFiadores() {
         return fiadores;
     }
 
-    public List<Indicacao> getIndicacoes() {
-        return indicacoes;
-    }
-
     public void setFiadores(List<Fiador> fiadores) {
         this.fiadores = fiadores;
+    }
+
+    public List<Indicacao> getIndicacoes() {
+        return indicacoes;
     }
 
     public void setIndicacoes(List<Indicacao> indicacoes) {
