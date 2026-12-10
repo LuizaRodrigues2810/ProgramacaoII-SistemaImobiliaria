@@ -13,8 +13,13 @@ public class ClienteController {
         this.clienteDAO = clienteDAO;
     }
 
-    public void cadastrarCliente(Cliente cliente) throws ClienteDuplicadoException {
-        throw new UnsupportedOperationException("A implementar");
+    public void cadastrarCliente(Cliente novoCliente) throws ClienteDuplicadoException {
+        if(novoCliente == null){
+            throw new IllegalArgumentException("O cliente não pode ser nulo.");
+        }
+        if(clienteDAO.buscarPorCpf(novoCliente.getCpf()) != null){
+            throw new ClienteDuplicadoException("Já existe um cliente cadastrado com esse CPF (como proprietário).");
+        }
     }
 
     public boolean atualizarDadosCliente(String cpf, Endereco novoEndereco, List<String> novosTelefones) {

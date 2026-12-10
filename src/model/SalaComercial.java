@@ -40,16 +40,12 @@ public class SalaComercial extends Imovel{
     @Override
     public String gerarFichaDetalhada(){
         return super.gerarFichaDetalhada()+
-                "\n Quantidade de banheiros:"+getQtdBanheiros()+
-                "\n Quantidade de comodos:"+getQtdComodos();
+                "\nQuantidade de banheiros:"+getQtdBanheiros()+
+                "\nQuantidade de comodos:"+getQtdComodos();
     }
     @Override
     public boolean validarCaracteristicas(){
         if (!super.validarCaracteristicas()) {
-            return false;
-        }
-
-        if (getArea() == null || getArea() <= 0) {
             return false;
         }
 
@@ -60,7 +56,6 @@ public class SalaComercial extends Imovel{
         if (getQtdBanheiros() == null || getQtdBanheiros() < 1) {
             return false;
         }
-
         return true;
     }
 }

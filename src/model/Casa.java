@@ -5,7 +5,7 @@ import model.enums.SituacaoImovel;
 
 import java.time.LocalDate;
 import java.util.List;
-//ESTA OK
+
 public class Casa extends ImovelResidencial{
     public Casa(CategoriaImovel categoria,
                 FinalidadeImovel finalidade, SituacaoImovel situacao,
@@ -15,8 +15,6 @@ public class Casa extends ImovelResidencial{
         super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
                 qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
     }
-    //vai herdar os atributos de Imovel e ImovelResidencial
-
     @Override
     public String gerarFichaDetalhada(){
         return super.gerarFichaDetalhada();

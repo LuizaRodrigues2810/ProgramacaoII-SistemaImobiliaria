@@ -1,14 +1,15 @@
 package model;
-
-import java.time.LocalDate;
 import model.enums.FormaPagamento;
 import model.exception.TransacaoInvalidaException;
 
-public class Transacao {
-    private static int contadorContratos;
-    private int nroContrato;
-    private double valorImobiliaria;
-    private double comissaoFuncionario;
+import java.time.LocalDate;
+
+public abstract class Transacao {
+
+    private static int contadorContratos = 0;
+    private int nroContrato = 0;
+    protected double valorImobiliaria;
+    protected double comissaoFuncionario;
     private LocalDate dataTransacao;
     private double valorReal;
     private FormaPagamento formaPagamento;
@@ -16,28 +17,58 @@ public class Transacao {
     private ClienteUsuario clienteUsuario;
     private Funcionario funcionario;
 
-    public Transacao(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento, Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario) {
+    protected Transacao(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento,
+                        Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario) throws
+            TransacaoInvalidaException{
+        if (dataTransacao == null) {
+            throw new TransacaoInvalidaException("A data da transação não pode ser nula.");
+        }
+        if (valorReal <= 0) {
+            throw new TransacaoInvalidaException("O valor real da transação deve ser maior que zero.");
+        }
+        if (formaPagamento == null) {
+            throw new TransacaoInvalidaException("A forma de pagamento não pode ser nula.");
+        }
+        if (imovel == null) {
+            throw new TransacaoInvalidaException("O imóvel não pode ser nulo.");
+        }
+        if (clienteUsuario == null) {
+            throw new TransacaoInvalidaException("O cliente usuário não pode ser nulo.");
+        }
+        if (funcionario == null) {
+            throw new TransacaoInvalidaException("O funcionário não pode ser nulo.");
+        }
+
+        if (imovel.getProprietarios() != null) {
+            for (ClienteProprietario prop : imovel.getProprietarios()) {
+                if (prop.getCpf() != null && prop.getCpf().equals(clienteUsuario.getCpf())) {
+                    throw new TransacaoInvalidaException(
+                            "O proprietário do imóvel não pode atuar como cliente usuário na mesma transação."
+                    );
+                }
+            }
+        }
+
         this.dataTransacao = dataTransacao;
         this.valorReal = valorReal;
         this.formaPagamento = formaPagamento;
         this.imovel = imovel;
         this.clienteUsuario = clienteUsuario;
         this.funcionario = funcionario;
+
+        atribuirNumeroContrato();
     }
 
-    public void atribuirNumeroContrato() {
-        if (nroContrato == 0) {
-            nroContrato = ++contadorContratos;
+    public final void atribuirNumeroContrato() {
+        if (this.nroContrato == 0) {
+            contadorContratos++;
+            this.nroContrato = contadorContratos;
         }
     }
 
-    public void calcularRepasses(double percImobiliaria) throws TransacaoInvalidaException {
-        throw new UnsupportedOperationException("A implementar");
-    }
+    public abstract void calcularRepasses(double percImobiliaria);
 
-    public void validarFormaPagamento() throws TransacaoInvalidaException {
-        throw new UnsupportedOperationException("A implementar");
-    }
+    public abstract void validarFormaPagamento() throws TransacaoInvalidaException;
 
     public int getNroContrato() {
         return nroContrato;

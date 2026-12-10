@@ -3,7 +3,6 @@ package model;
 import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
-import model.exception.StatusImovelException;
 import model.exception.StatusImovelInvalidoException;
 
 import java.time.LocalDate;
@@ -19,7 +18,7 @@ public abstract class Imovel {
     private Endereco endereco;
     private Double valorSugerido;
     private List<ClienteProprietario> proprietarios;
-    //ESTA OK
+  
     public Imovel(CategoriaImovel categoria, FinalidadeImovel finalidade,
                   SituacaoImovel situacao, LocalDate dataConstrucao,
                   LocalDate dataAnuncio, Double area, Endereco endereco,
@@ -35,9 +34,7 @@ public abstract class Imovel {
         this.valorSugerido = valorSugerido;
         this.proprietarios = proprietarios;
     }
-    //precisa criar construtor, getters e setters
-
-
+ 
     public CategoriaImovel getCategoria() {
         return categoria;
     }
@@ -93,8 +90,12 @@ public abstract class Imovel {
     public void setProprietarios(List<ClienteProprietario> proprietarios) {
         this.proprietarios = proprietarios;
     }
-    public void alterarSituacao(SituacaoImovel novaSituacao) throws StatusImovelException {
+    public void alterarSituacao(SituacaoImovel novaSituacao) throws StatusImovelInvalidoException {
+        if(novaSituacao == null){
+            throw new StatusImovelInvalidoException("A nova situação do imóvel não pode ser nula.");
+        }
         boolean alterado = false;
+
         if(this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.VENDIDO
                 && this.finalidade == FinalidadeImovel.VENDA ){
             this.situacao = novaSituacao;
@@ -106,12 +107,13 @@ public abstract class Imovel {
             this.situacao = novaSituacao;
             alterado = true;
         }
+
         if(!alterado){
-            throw new StatusImovelException("Transação inválida");
+            throw new StatusImovelInvalidoException("Transação inválida");
         }
 
     }
-    public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws StatusImovelInvalidoException{
+    public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws  StatusImovelInvalidoException{
         if(this.situacao == SituacaoImovel.DISPONIVEL){
             this.finalidade = novaFinalidade;
             this.dataAnuncio = LocalDate.now();
@@ -132,16 +134,19 @@ public abstract class Imovel {
     }
 
     public  boolean validarCaracteristicas(){
-        if(getSituacao() != SituacaoImovel.DISPONIVEL) {
+        if (getArea() == null || getArea() <= 0) {
             return false;
         }
-        if(getDataAnuncio() == null){
+        if (getEndereco() == null) {
             return false;
         }
-        if(getValorSugerido() == null|| getValorSugerido() <=0){
+        if (getDataAnuncio() == null) {
             return false;
         }
-        if(getProprietarios()== null||getProprietarios().isEmpty()){
+        if (getValorSugerido() == null || getValorSugerido() <= 0) {
+            return false;
+        }
+        if (getProprietarios() == null || getProprietarios().isEmpty()) {
             return false;
         }
         return true;
