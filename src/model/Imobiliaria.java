@@ -1,7 +1,10 @@
 package model;
 
+import dao.ImovelDAO;
+import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
 import model.exception.ImovelInvalidoException;
+import model.exception.StatusImovelInvalidoException;
 
 import java.util.List;
 
@@ -9,16 +12,16 @@ public class Imobiliaria {
     public static final Double TAXA_IMOBILIARIA_VENDA = 0.06;
     public static final Double TAXA_IMOBILIARIA_LOCACAO = 0.10;
     private String nome;
-    private List<Imovel> imoveis;
+
     private List<Cliente> clientes;
     private List<Funcionario> funcionarios;
     private List<Fiador> fiadores;
     private List<Transacao> transacoes;
+    private final ImovelDAO imovelDAO = new ImovelDAO();
 
     public Imobiliaria(String nome, List<Imovel> imoveis,List<Cliente> clientes,List<Funcionario> funcionarios
             ,List<Fiador> fiadores,List<Transacao> transacoes){
         this.nome = nome;
-        this.imoveis = imoveis;
         this.clientes = clientes;
         this.funcionarios = funcionarios;
         this.fiadores = fiadores;
@@ -42,9 +45,8 @@ public class Imobiliaria {
     }
 
     public List<Imovel> getImoveis() {
-        return imoveis;
+        return imovelDAO.listarTodos();
     }
-
     public List<Transacao> getTransacoes() {
         return transacoes;
     }
@@ -65,9 +67,6 @@ public class Imobiliaria {
         this.funcionarios = funcionarios;
     }
 
-    public void setImoveis(List<Imovel> imoveis) {
-        this.imoveis = imoveis;
-    }
 
     public void setTransacoes(List<Transacao> transacoes) {
         this.transacoes = transacoes;
@@ -93,13 +92,13 @@ public class Imobiliaria {
         if(!imovel.validarCaracteristicas()){
             throw new ImovelInvalidoException("Caracteristicas inseridas inválidas");
         }
-        ImovelDAO.cadastrar(imovel);
+        imovelDAO.cadastrarImovel(imovel);
     }
     public List<Imovel> filtrarImoveis(){
 
     }
-    public List<Imovel> buscarImoveisPorPropietarios(){
-
+    public List<Imovel> buscarImoveisPorPropietarios(ClienteProprietario proprietario ){
+        return imovelDAO.buscarPorProprietario(proprietario);
     }
     public void registrarTransacao(){
 
@@ -126,6 +125,7 @@ public class Imobiliaria {
 
     }
 
-
-
+    public void alterarFinalidade(Imovel imovel, FinalidadeImovel novaFinalidade) throws StatusImovelInvalidoException {
+        imovel.alterarFinalidade(novaFinalidade);
+    }
 }

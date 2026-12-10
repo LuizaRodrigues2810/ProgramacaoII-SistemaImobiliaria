@@ -3,6 +3,7 @@ package controller;
 import dao.ImovelDAO;
 import java.util.List;
 import model.ClienteProprietario;
+import model.Imobiliaria;
 import model.Imovel;
 import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
@@ -11,14 +12,15 @@ import model.exception.ImovelInvalidoException;
 import model.exception.StatusImovelInvalidoException;
 
 public class ImovelController {
-    private final ImovelDAO imovelDAO;
+    private final ImovelDAO imovelDAO = new ImovelDAO();
+    private final Imobiliaria imobiliaria;
 
-    public ImovelController(ImovelDAO imovelDAO) {
-        this.imovelDAO = imovelDAO;
+    public ImovelController(Imobiliaria imobiliaria) {
+        this.imobiliaria = imobiliaria;
     }
 
     public void cadastrarImovel(Imovel imovel) throws ImovelInvalidoException {
-        throw new UnsupportedOperationException("A implementar");
+        imobiliaria.cadastrarImovel(imovel);
     }
 
     public List<Imovel> filtrarImoveis(FinalidadeImovel finalidade, SituacaoImovel situacao, CategoriaImovel categoria, String bairro) {
@@ -26,14 +28,15 @@ public class ImovelController {
     }
 
     public List<Imovel> buscarImoveisPorProprietario(ClienteProprietario proprietario) {
-        throw new UnsupportedOperationException("A implementar");
+        return imobiliaria.buscarImoveisPorPropietarios(proprietario);
     }
 
     public void encerrarLocacao(Imovel imovel) throws StatusImovelInvalidoException {
         throw new UnsupportedOperationException("A implementar");
     }
 
-    public void alterarFinalidade(Imovel imovel, FinalidadeImovel novaFinalidade) throws StatusImovelInvalidoException {
-        throw new UnsupportedOperationException("A implementar");
+    public void alterarFinalidade(Imovel imovel, FinalidadeImovel novaFinalidade)
+            throws StatusImovelInvalidoException {
+        imobiliaria.alterarFinalidade(imovel, novaFinalidade);
     }
 }
