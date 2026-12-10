@@ -4,7 +4,6 @@ import view.MenuPrincipal;
 
 public class Principal {
     public static void main(String[] args){
-        new MenuPrincipal(null,null,null,null,
-                null,null).exibir();
+        new view.LoginView(null).exibir();
     }
 }

@@ -4,10 +4,7 @@ import java.time.LocalDate;
 import model.exception.AutenticacaoException;
 import model.exception.FuncionarioInvalidoException;
 
-public class Funcionario {
-    private String nome;
-    private String cpf;
-    private Endereco endereco;
+public class Funcionario extends Pessoa {
     private String telefone;
     private String telefoneContato;
     private String telefoneCelular;
@@ -19,9 +16,7 @@ public class Funcionario {
     private String senhaCriptografada;
 
     public Funcionario(String nome, String cpf, Endereco endereco, String telefone, String telefoneContato, String telefoneCelular, LocalDate dataIngresso, String cargo, double salarioBase, double percentualComissao, String usuarioLogin, String senhaPlana) throws FuncionarioInvalidoException {
-        this.nome = nome;
-        this.cpf = cpf;
-        this.endereco = endereco;
+        super(nome, cpf, endereco);
         this.telefone = telefone;
         this.telefoneContato = telefoneContato;
         this.telefoneCelular = telefoneCelular;
@@ -47,18 +42,6 @@ public class Funcionario {
 
     public void autenticar(String senhaPlana) throws AutenticacaoException {
         throw new UnsupportedOperationException("A implementar");
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public Endereco getEndereco() {
-        return endereco;
     }
 
     public String getTelefone() {
@@ -91,14 +74,6 @@ public class Funcionario {
 
     public String getUsuarioLogin() {
         return usuarioLogin;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
     }
 
     public void setTelefone(String telefone) {
