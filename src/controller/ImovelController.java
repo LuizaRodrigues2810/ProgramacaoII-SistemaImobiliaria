@@ -20,7 +20,7 @@ public class ImovelController {
     }
 
     public void cadastrarImovel(Imovel imovel) throws ImovelInvalidoException {
-        imobiliaria.cadastrarImovel(imovel);
+        imobiliaria.salvar(imovel);
     }
 
     public List<Imovel> filtrarImoveis(FinalidadeImovel finalidade, SituacaoImovel situacao, CategoriaImovel categoria, String bairro) {

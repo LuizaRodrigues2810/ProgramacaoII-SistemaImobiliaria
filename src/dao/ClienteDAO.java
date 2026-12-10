@@ -8,14 +8,25 @@ public class ClienteDAO {
     private final List<Cliente> clientes = new ArrayList<>();
 
     public void salvar(Cliente cliente) {
-        throw new UnsupportedOperationException("A implementar");
+        if(cliente == null){
+            throw new IllegalArgumentException("Cliente não pode ser nulo.");
+        }
+        clientes.add(cliente);
     }
 
     public List<Cliente> listarTodos() {
-        throw new UnsupportedOperationException("A implementar");
+        return new ArrayList<>(clientes);
     }
 
-    public List<Cliente> buscarPorCpf(String cpf) {
-        throw new UnsupportedOperationException("A implementar");
+    public Cliente buscarPorCpf(String cpf) {
+        if (cpf == null || cpf.isBlank()) {
+            return null;
+        }
+        for (Cliente cliente : clientes) {
+            if (cpf.equals(cliente.getCpf())) {
+                return cliente;
+            }
+        }
+        return null;
     }
 }

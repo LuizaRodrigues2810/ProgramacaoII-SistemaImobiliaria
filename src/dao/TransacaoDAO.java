@@ -10,8 +10,9 @@ public class TransacaoDAO {
 
     public void salvar(Transacao transacao) {
         if (transacao != null){
-            this.transacoes.add(transacao);
+            throw new IllegalArgumentException("Transação não pode ser nula.");
         }
+        this.transacoes.add(transacao);
     }
 
     public List<Transacao> listarTodos() {
@@ -24,7 +25,8 @@ public class TransacaoDAO {
             return transacoesDoPeriodo;
         }
         for (Transacao t : this.transacoes) {
-            if (t.getFuncionario() != null && t.getDataTransacao() != null){
+            if (t != null && t.getFuncionario() != null && t != null && t.getFuncionario().getCpf() != null
+            && t.getDataTransacao() != null){
                 if (funcionario.getCpf().equals(t.getFuncionario().getCpf())
                         && t.getDataTransacao().getMonthValue() == mes
                         && t.getDataTransacao().getYear() == ano){

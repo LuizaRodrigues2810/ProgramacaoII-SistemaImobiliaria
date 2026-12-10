@@ -9,6 +9,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public abstract class Imovel {
+    private static int proximoCodigo = 1;
+    private int codigo;
     protected CategoriaImovel categoria;
     private FinalidadeImovel finalidade;
     private SituacaoImovel situacao;
@@ -24,6 +26,7 @@ public abstract class Imovel {
                   LocalDate dataAnuncio, Double area, Endereco endereco,
                   Double valorSugerido, List<ClienteProprietario> proprietarios) {
 
+        this.codigo = proximoCodigo++;
         this.categoria = categoria;
         this.finalidade = finalidade;
         this.situacao = situacao;
@@ -83,6 +86,9 @@ public abstract class Imovel {
         this.endereco = endereco;
     }
 
+    public int getCodigo(){
+        return this.codigo;
+    }
     public void setValorSugerido(Double valorSugerido) {
         this.valorSugerido = valorSugerido;
     }

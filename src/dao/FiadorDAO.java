@@ -8,14 +8,25 @@ public class FiadorDAO {
     private final List<Fiador> fiadores = new ArrayList<>();
 
     public void salvar(Fiador fiador) {
-        throw new UnsupportedOperationException("A implementar");
+        if(fiador == null){
+            throw new IllegalArgumentException("Fiador não pode ser nulo.");
+        }
+        fiadores.add(fiador);
     }
 
     public List<Fiador> listarTodos() {
-        throw new UnsupportedOperationException("A implementar");
+        return new ArrayList<>(fiadores);
     }
 
     public Fiador buscarPorCpf(String cpf) {
-        throw new UnsupportedOperationException("A implementar");
+        if (cpf == null || cpf.isBlank()) {
+            return null;
+        }
+        for (Fiador fiador : fiadores) {
+            if (cpf.equals(fiador.getCpf())) {
+                return fiador;
+            }
+        }
+        return null;
     }
 }

@@ -7,7 +7,7 @@ import model.enums.EstadoCivil;
 public class ClienteUsuario extends Cliente {
 
     public ClienteUsuario(String cpf, String nome, Endereco endereco, List<String> telefones, String email, Sexo sexo, EstadoCivil estadoCivil, String profissao) {
-        super(cpf, nome, endereco, telefones, email, sexo, estadoCivil, profissao);
+        super(nome, cpf, endereco, telefones, email, sexo, estadoCivil, profissao);
     }
 
     public String getResumoUsuario() {

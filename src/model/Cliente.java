@@ -5,8 +5,8 @@ import model.enums.Sexo;
 import model.enums.EstadoCivil;
 
 public abstract class Cliente {
-    private String cpf;
     private String nome;
+    private String cpf;
     private Endereco endereco;
     private List<String> telefones;
     private String email;
@@ -14,9 +14,9 @@ public abstract class Cliente {
     private EstadoCivil estadoCivil;
     private String profissao;
 
-    protected Cliente(String cpf, String nome, Endereco endereco, List<String> telefones, String email, Sexo sexo, EstadoCivil estadoCivil, String profissao) {
-        this.cpf = cpf;
+    protected Cliente(String nome, String cpf, Endereco endereco, List<String> telefones, String email, Sexo sexo, EstadoCivil estadoCivil, String profissao) {
         this.nome = nome;
+        this.cpf = cpf;
         this.endereco = endereco;
         this.telefones = telefones;
         this.email = email;
