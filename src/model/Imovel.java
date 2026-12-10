@@ -4,6 +4,7 @@ import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
 import model.exception.StatusImovelException;
+import model.exception.StatusImovelInvalidoException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -110,12 +111,12 @@ public abstract class Imovel {
         }
 
     }
-    public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws  StatusImovelException{
+    public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws StatusImovelInvalidoException{
         if(this.situacao == SituacaoImovel.DISPONIVEL){
             this.finalidade = novaFinalidade;
             this.dataAnuncio = LocalDate.now();
         }else{
-            throw new StatusImovelException("Imovel inválido");
+            throw new StatusImovelInvalidoException("Imovel inválido");
         }
     }
     public String gerarFichaDetalhada() {
