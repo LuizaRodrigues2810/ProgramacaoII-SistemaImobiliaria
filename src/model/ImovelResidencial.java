@@ -1,86 +1,123 @@
 package model;
 
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
+
 import java.time.LocalDate;
 import java.util.List;
-import model.enums.FinalidadeImovel;
 
 public abstract class ImovelResidencial extends Imovel {
-    private int qtdQuartos;
-    private int qtdSuites;
-    private int qtdSalasEstar;
-    private int qtdSalasJantar;
-    private int vagasGaragem;
-    private boolean possuiArmarioEmbutido;
+    private Integer qtdQuartos;
+    private Integer qtdSuites;
+    private Integer qtdSalasEstar;
+    private Integer qtdSalasJantar;
+    private Integer vagasGaragem;
+    private Boolean armarioEmbutido;
     private String descricao;
-
-    protected ImovelResidencial(FinalidadeImovel finalidade, LocalDate dataConstrucao, double area, Endereco endereco, double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites, int qtdSalasEstar, int qtdSalasJantar, int vagasGaragem, boolean possuiArmarioEmbutido, String descricao) {
-        super(finalidade, dataConstrucao, area, endereco, valorSugerido, proprietarios);
+    //FALTA FORMATAR OS COMODOS
+    protected ImovelResidencial(CategoriaImovel categoria,
+                             FinalidadeImovel finalidade, SituacaoImovel situacao,
+                             LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
+                             Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdSuites,int qtdQuartos,
+                             int qtdSalasEstar,int salasJantar,int vagasGaragem,boolean armarioEmbutido,String descricao) {
+        super(categoria, finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
         this.qtdQuartos = qtdQuartos;
         this.qtdSuites = qtdSuites;
         this.qtdSalasEstar = qtdSalasEstar;
-        this.qtdSalasJantar = qtdSalasJantar;
         this.vagasGaragem = vagasGaragem;
-        this.possuiArmarioEmbutido = possuiArmarioEmbutido;
+        this.qtdSalasJantar = salasJantar;
+        this.armarioEmbutido = armarioEmbutido;
         this.descricao = descricao;
     }
-
-    public String formatarComodosResidenciais() {
-        throw new UnsupportedOperationException("A implementar");
+    public Boolean getArmarioEmbutido() {
+        return armarioEmbutido;
     }
-
-    public int getQtdQuartos() {
+    public Integer getQtdQuartos() {
         return qtdQuartos;
     }
 
-    public int getQtdSuites() {
-        return qtdSuites;
-    }
-
-    public int getQtdSalasEstar() {
+    public Integer getQtdSalasEstar() {
         return qtdSalasEstar;
     }
 
-    public int getQtdSalasJantar() {
+    public Integer getQtdSalasJantar() {
         return qtdSalasJantar;
     }
 
-    public int getVagasGaragem() {
-        return vagasGaragem;
+    public Integer getQtdSuites() {
+        return qtdSuites;
     }
 
-    public boolean getPossuiArmarioEmbutido() {
-        return possuiArmarioEmbutido;
+    public Integer getVagasGaragem() {
+        return vagasGaragem;
     }
 
     public String getDescricao() {
         return descricao;
     }
 
-    public void setQtdQuartos(int qtdQuartos) {
-        this.qtdQuartos = qtdQuartos;
-    }
-
-    public void setQtdSuites(int qtdSuites) {
-        this.qtdSuites = qtdSuites;
-    }
-
-    public void setQtdSalasEstar(int qtdSalasEstar) {
-        this.qtdSalasEstar = qtdSalasEstar;
-    }
-
-    public void setQtdSalasJantar(int qtdSalasJantar) {
-        this.qtdSalasJantar = qtdSalasJantar;
-    }
-
-    public void setVagasGaragem(int vagasGaragem) {
-        this.vagasGaragem = vagasGaragem;
-    }
-
-    public void setPossuiArmarioEmbutido(boolean possuiArmarioEmbutido) {
-        this.possuiArmarioEmbutido = possuiArmarioEmbutido;
+    public void setArmarioEmbutido(Boolean armarioEmbutido) {
+        this.armarioEmbutido = armarioEmbutido;
     }
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    public void setQtdQuartos(Integer qtdQuartos) {
+        this.qtdQuartos = qtdQuartos;
+    }
+
+    public void setQtdSalasEstar(Integer qtdSalasEstar) {
+        this.qtdSalasEstar = qtdSalasEstar;
+    }
+
+    public void setQtdSalasJantar(Integer qtdSalasJantar) {
+        this.qtdSalasJantar = qtdSalasJantar;
+    }
+
+    public void setQtdSuites(Integer qtdSuites) {
+        this.qtdSuites = qtdSuites;
+    }
+
+    public void setVagasGaragem(Integer vagasGaragem) {
+        this.vagasGaragem = vagasGaragem;
+    }
+
+    @Override
+    public String gerarFichaDetalhada() {
+        return super.gerarFichaDetalhada()+
+                "\nQuantidade de quartos: " + getQtdQuartos() +
+                "\nQuantidade de suítes: " + getQtdSuites()+
+                "\nSalas de estar: " + getQtdSalasEstar() +
+                "\nSalas de jantar: " + getQtdSalasJantar() +
+                "\nVagas de garagem: " + getVagasGaragem() +
+                "\nArmários embutidos: " + getArmarioEmbutido() +
+                "\nDescrição: " + getDescricao();
+    }
+    //precisa criar construtor, getters e setters
+
+    public String formatarComodosResidenciais(){
+        return "";
+    }
+    @Override
+    public boolean validarCaracteristicas(){
+        if(!super.validarCaracteristicas()) {
+            return false;
+        }
+        if(getArea()==null || getArea()<=0){
+            return false;
+        }
+        if(getQtdQuartos()==null || getQtdQuartos() < 1){
+            return false;
+        }
+        if(getQtdSuites()==null||getQtdSuites()<0){
+            return false;
+        }
+        if(getVagasGaragem()==null||getVagasGaragem()<0){
+            return false;
+        }
+        return true;
     }
 }

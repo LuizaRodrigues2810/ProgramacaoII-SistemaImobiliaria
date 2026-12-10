@@ -37,11 +37,31 @@ public class ContratoLocacao extends Transacao {
         boolean temFiador = fiadores != null && !fiadores.isEmpty();
         boolean temIndicacoes = indicacoes != null && indicacoes.size() >= 2;
 
+<<<<<<< HEAD
         if(!temFiador && !temIndicacoes){
             throw new TransacaoInvalidaException("A locação exige pelo menos um fiador ou no mínimo duas indicações.");
+=======
+    public void validarGarantiasLocacao() throws TransacaoInvalidaException {
+        if (this.fiadores == null || this.fiadores.size() < 1){
+            throw new TransacaoInvalidaException("Para alugar um imóvel, informe pelo menos 1 fiador!");
+        }
+        for (Fiador f : this.fiadores){
+            if (f == null || f.getNome() == null|| f.getNome().isBlank()|| f.getCpf() == null || f.getCpf().isBlank()){
+                throw new TransacaoInvalidaException("Preencha corretamente o nome e o CPF do fiador!");
+            }
+        }
+        if (this.indicacoes == null || this.indicacoes.size() < 2){
+            throw new TransacaoInvalidaException("Para alugar um imóvel, informe pelo menos 2 indicações!");
+        }
+        for (Indicacao ind : this.indicacoes){
+            if (ind == null || ind.getNome() == null || ind.getNome().isBlank() || ind.getTelefone() == null || ind.getTelefone().isBlank()){
+                throw new TransacaoInvalidaException("Preencha corretamente o nome e o telefone de cada indicação!");
+            }
+>>>>>>> b05495ef0a91f74c33d8e125461b25120a9b0feb
         }
     }
     @Override
+<<<<<<< HEAD
     public void validarFormaPagamento() throws TransacaoInvalidaException{
         if(getFormaPagamento() == null){
             throw new TransacaoInvalidaException("Forma de pagamento obrigatória para locação.");
@@ -67,6 +87,13 @@ public class ContratoLocacao extends Transacao {
             throw new StatusImovelInvalidoException("Não é possível efetivar a locação: o imóvel não está disponível.");
         }
         getImovel().alterarSituacao(SituacaoImovel.LOCADO);
+=======
+    public void validarFormaPagamento() throws TransacaoInvalidaException {
+        super.validarFormaPagamento();
+        if (getFormaPagamento() == FormaPagamento.FINANCIAMENTO){
+            throw new TransacaoInvalidaException("A opção de financiamento não pode ser usada para aluguel!");
+        }
+>>>>>>> b05495ef0a91f74c33d8e125461b25120a9b0feb
     }
     public List<Fiador> getFiadores() {
         return fiadores;

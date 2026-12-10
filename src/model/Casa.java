@@ -1,24 +1,30 @@
 package model;
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
 
 import java.time.LocalDate;
 import java.util.List;
-import model.enums.FinalidadeImovel;
-import model.enums.CategoriaImovel;
-
-public class Casa extends ImovelResidencial {
-
-    public Casa(FinalidadeImovel finalidade, LocalDate dataConstrucao, double area, Endereco endereco, double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites, int qtdSalasEstar, int qtdSalasJantar, int vagasGaragem, boolean possuiArmarioEmbutido, String descricao) {
-        super(finalidade, dataConstrucao, area, endereco, valorSugerido, proprietarios, qtdQuartos, qtdSuites, qtdSalasEstar, qtdSalasJantar, vagasGaragem, possuiArmarioEmbutido, descricao);
-        this.categoria = CategoriaImovel.CASA;
+//ESTA OK
+public class Casa extends ImovelResidencial{
+    public Casa(CategoriaImovel categoria,
+                FinalidadeImovel finalidade, SituacaoImovel situacao,
+                LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
+                Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdSuites, int qtdQuartos,
+                int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao) {
+        super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
+                qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
     }
+    //vai herdar os atributos de Imovel e ImovelResidencial
 
     @Override
-    public String gerarFichaDetalhada() {
-        throw new UnsupportedOperationException("A implementar");
+    public String gerarFichaDetalhada(){
+        return super.gerarFichaDetalhada();
+    }
+    @Override
+    public boolean validarCaracteristicas(){
+        return super.validarCaracteristicas();
     }
 
-    @Override
-    public boolean validarCaracteristicas() {
-        throw new UnsupportedOperationException("A implementar");
-    }
+
 }

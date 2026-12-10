@@ -1,54 +1,69 @@
 package model;
 
+import model.enums.CategoriaImovel;
+import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
+
 import java.time.LocalDate;
 import java.util.List;
-import model.enums.FinalidadeImovel;
-import model.enums.CategoriaImovel;
+//ESTA OK
+public class Apartamento extends ImovelResidencial{
+    private Integer andar;
+    private Double valorCondominio;
+    private Boolean portaria24Hrs;
 
-public class Apartamento extends ImovelResidencial {
-    private int andar;
-    private double valorCondominio;
-    private boolean portaria24Horas;
+    public Apartamento(CategoriaImovel categoria,
+                       FinalidadeImovel finalidade, SituacaoImovel situacao,
+                       LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
+                       Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdSuites, int qtdQuartos,
+                       int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao) {
+        super(categoria,finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
+                qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
+    }
 
-    public Apartamento(FinalidadeImovel finalidade, LocalDate dataConstrucao, double area, Endereco endereco, double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites, int qtdSalasEstar, int qtdSalasJantar, int vagasGaragem, boolean possuiArmarioEmbutido, String descricao, int andar, double valorCondominio, boolean portaria24Horas) {
-        super(finalidade, dataConstrucao, area, endereco, valorSugerido, proprietarios, qtdQuartos, qtdSuites, qtdSalasEstar, qtdSalasJantar, vagasGaragem, possuiArmarioEmbutido, descricao);
-        this.categoria = CategoriaImovel.APARTAMENTO;
+    public void setAndar(Integer andar) {
         this.andar = andar;
+    }
+
+    public void setValorCondominio(Double valorCondominio) {
         this.valorCondominio = valorCondominio;
-        this.portaria24Horas = portaria24Horas;
     }
 
-    @Override
-    public String gerarFichaDetalhada() {
-        throw new UnsupportedOperationException("A implementar");
+    public void setPortaria24Hrs(Boolean portaria24Hrs) {
+        this.portaria24Hrs = portaria24Hrs;
     }
 
-    @Override
-    public boolean validarCaracteristicas() {
-        throw new UnsupportedOperationException("A implementar");
+    public Boolean getPortaria24Hrs() {
+        return portaria24Hrs;
     }
 
-    public int getAndar() {
-        return andar;
-    }
-
-    public double getValorCondominio() {
+    public Double getValorCondominio() {
         return valorCondominio;
     }
 
-    public boolean getPortaria24Horas() {
-        return portaria24Horas;
+    public Integer getAndar() {
+        return andar;
     }
 
-    public void setAndar(int andar) {
-        this.andar = andar;
-    }
+    //criar o construtor, getters e setters
+    @Override
+    public String gerarFichaDetalhada(){
+        return "\nAndar:"+getAndar()+
+                "\nValor do condomínio:"+getValorCondominio()+
+                "\nPortaria 24 Horas:"+getPortaria24Hrs();
 
-    public void setValorCondominio(double valorCondominio) {
-        this.valorCondominio = valorCondominio;
     }
-
-    public void setPortaria24Horas(boolean portaria24Horas) {
-        this.portaria24Horas = portaria24Horas;
+    @Override
+    public boolean validarCaracteristicas(){
+        if(!super.validarCaracteristicas()) {
+            return false;
+        }
+        if(getAndar() == null || getAndar() <0){
+            return false;
+        }
+        if (getValorCondominio() == null || getValorCondominio() < 0) {
+            return false;
+        }
+        return true;
     }
 }

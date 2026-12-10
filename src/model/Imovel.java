@@ -1,11 +1,12 @@
 package model;
 
-import java.time.LocalDate;
-import java.util.List;
 import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
-import model.exception.StatusImovelInvalidoException;
+import model.exception.StatusImovelException;
+
+import java.time.LocalDate;
+import java.util.List;
 
 public abstract class Imovel {
     protected CategoriaImovel categoria;
@@ -13,33 +14,28 @@ public abstract class Imovel {
     private SituacaoImovel situacao;
     private LocalDate dataConstrucao;
     private LocalDate dataAnuncio;
-    private double area;
+    private Double area;
     private Endereco endereco;
-    private double valorSugerido;
+    private Double valorSugerido;
     private List<ClienteProprietario> proprietarios;
+    //ESTA OK
+    public Imovel(CategoriaImovel categoria, FinalidadeImovel finalidade,
+                  SituacaoImovel situacao, LocalDate dataConstrucao,
+                  LocalDate dataAnuncio, Double area, Endereco endereco,
+                  Double valorSugerido, List<ClienteProprietario> proprietarios) {
 
-    protected Imovel(FinalidadeImovel finalidade, LocalDate dataConstrucao, double area, Endereco endereco, double valorSugerido, List<ClienteProprietario> proprietarios) {
+        this.categoria = categoria;
         this.finalidade = finalidade;
+        this.situacao = situacao;
         this.dataConstrucao = dataConstrucao;
+        this.dataAnuncio = dataAnuncio;
         this.area = area;
         this.endereco = endereco;
         this.valorSugerido = valorSugerido;
         this.proprietarios = proprietarios;
-        this.situacao = SituacaoImovel.DISPONIVEL;
-        this.dataAnuncio = LocalDate.now();
     }
+    //precisa criar construtor, getters e setters
 
-    public abstract String gerarFichaDetalhada();
-
-    public void alterarSituacao(SituacaoImovel novaSituacao) throws StatusImovelInvalidoException {
-        throw new UnsupportedOperationException("A implementar");
-    }
-
-    public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws StatusImovelInvalidoException {
-        throw new UnsupportedOperationException("A implementar");
-    }
-
-    public abstract boolean validarCaracteristicas();
 
     public CategoriaImovel getCategoria() {
         return categoria;
@@ -61,7 +57,7 @@ public abstract class Imovel {
         return dataAnuncio;
     }
 
-    public double getArea() {
+    public Double getArea() {
         return area;
     }
 
@@ -69,7 +65,7 @@ public abstract class Imovel {
         return endereco;
     }
 
-    public double getValorSugerido() {
+    public Double getValorSugerido() {
         return valorSugerido;
     }
 
@@ -77,23 +73,77 @@ public abstract class Imovel {
         return proprietarios;
     }
 
-    public void setDataConstrucao(LocalDate dataConstrucao) {
-        this.dataConstrucao = dataConstrucao;
+    public void setArea(Double area) {
+        this.area = area;
     }
 
-    public void setArea(double area) {
-        this.area = area;
+    public void setDataConstrucao(LocalDate dataConstrucao) {
+        this.dataConstrucao = dataConstrucao;
     }
 
     public void setEndereco(Endereco endereco) {
         this.endereco = endereco;
     }
 
-    public void setValorSugerido(double valorSugerido) {
+    public void setValorSugerido(Double valorSugerido) {
         this.valorSugerido = valorSugerido;
     }
 
     public void setProprietarios(List<ClienteProprietario> proprietarios) {
         this.proprietarios = proprietarios;
     }
+    public void alterarSituacao(SituacaoImovel novaSituacao) throws StatusImovelException {
+        boolean alterado = false;
+        if(this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.VENDIDO
+                && this.finalidade == FinalidadeImovel.VENDA ){
+            this.situacao = novaSituacao;
+            alterado = true;
+        }
+
+        if(this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.LOCADO &&
+        this.finalidade == FinalidadeImovel.LOCACAO){
+            this.situacao = novaSituacao;
+            alterado = true;
+        }
+        if(!alterado){
+            throw new StatusImovelException("Transação inválida");
+        }
+
+    }
+    public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws  StatusImovelException{
+        if(this.situacao == SituacaoImovel.DISPONIVEL){
+            this.finalidade = novaFinalidade;
+            this.dataAnuncio = LocalDate.now();
+        }else{
+            throw new StatusImovelException("Imovel inválido");
+        }
+    }
+    public String gerarFichaDetalhada() {
+        return  "\nCategoria: " + categoria +
+                "\nFinalidade: " + finalidade +
+                "\nSituação: " + situacao +
+                "\nData de construção: " + dataConstrucao +
+                "\nData do anúncio: " + dataAnuncio +
+                "\nÁrea: " + area + " m²" +
+                "\nEndereço: " + endereco +
+                "\nValor sugerido: R$ " + valorSugerido +
+                "\nProprietários: " + proprietarios;
+    }
+
+    public  boolean validarCaracteristicas(){
+        if(getSituacao() != SituacaoImovel.DISPONIVEL) {
+            return false;
+        }
+        if(getDataAnuncio() == null){
+            return false;
+        }
+        if(getValorSugerido() == null|| getValorSugerido() <=0){
+            return false;
+        }
+        if(getProprietarios()== null||getProprietarios().isEmpty()){
+            return false;
+        }
+        return true;
+    }
+
 }
