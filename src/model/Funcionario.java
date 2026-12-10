@@ -19,6 +19,22 @@ public class Funcionario {
     private String senhaCriptografada;
 
     public Funcionario(String nome, String cpf, Endereco endereco, String telefone, String telefoneContato, String telefoneCelular, LocalDate dataIngresso, String cargo, double salarioBase, double percentualComissao, String usuarioLogin, String senhaPlana) throws FuncionarioInvalidoException {
+        if (nome == null || nome.isBlank()){
+            throw new FuncionarioInvalidoException("Informe o nome do funcionário!");
+        }
+        if (cpf == null || cpf.isBlank()){
+            throw new FuncionarioInvalidoException("Informe o CPF do funcionário!");
+        }
+        if (usuarioLogin == null || usuarioLogin.isBlank()){
+            throw new FuncionarioInvalidoException("Informe um usuário para login!");
+        }
+        if (salarioBase <= 0){
+            throw new FuncionarioInvalidoException("O salário base deve ser maior que zero!");
+        }
+        if (percentualComissao < 0 || percentualComissao > 1){
+            throw new FuncionarioInvalidoException("O percentual de comissão informado é inválido!");
+        }
+
         this.nome = nome;
         this.cpf = cpf;
         this.endereco = endereco;
@@ -38,20 +54,21 @@ public class Funcionario {
     }
 
     private String criptografarSenha(String senhaPlana) {
+        
         // cifra de césar = caractere(i) + 3
         throw new UnsupportedOperationException("A implementar");
     }
 
     public void definirSenha(String senhaPlana) throws FuncionarioInvalidoException {
         if (senhaPlana == null || senhaPlana.isBlank()){
-            throw new FuncionarioInvalidoException("Senha não pode ser vazia!");
+            throw new FuncionarioInvalidoException("Digite uma senha válida!");
         }
         this.senhaCriptografada = senhaPlana;
     }
 
     public void autenticar(String senhaPlana) throws AutenticacaoException {
         if (senhaPlana == null || senhaPlana.isBlank()){
-            throw new AutenticacaoException("Senha não pode ser vazia!");
+            throw new AutenticacaoException("Digite sua senha para entrar!");
         }
         if (!this.senhaCriptografada.equals(senhaPlana)){
             throw new AutenticacaoException("Senha incorreta!");

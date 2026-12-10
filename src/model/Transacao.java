@@ -33,16 +33,16 @@ public class Transacao {
 
     public void calcularRepasses(double percImobiliaria) throws TransacaoInvalidaException {
         if (valorReal <= 0){
-            throw new TransacaoInvalidaException("Valor real deve ser maior que zero!");
+            throw new TransacaoInvalidaException("O valor fechado da negociação deve ser maior que zero!");
         }
         if (funcionario == null){
-            throw new TransacaoInvalidaException("Funcionário responsável é obrigatório!");
+            throw new TransacaoInvalidaException("Informe o funcionário responsável pela negociação!");
         }
         if (percImobiliaria <= 0 || percImobiliaria > 1){
-            throw new TransacaoInvalidaException("Taxa da imobiliária inválida!");
+            throw new TransacaoInvalidaException("O percentual da imobiliária informado é inválido!");
         }
         if (funcionario.getPercentualComissao()< 0 || funcionario.getPercentualComissao()> percImobiliaria){
-            throw new TransacaoInvalidaException("Comissão do funcionário não pode superar a taxa da imobiliária!");
+            throw new TransacaoInvalidaException("A comissão do funcionário não pode ser maior que a taxa da imobiliária!");
         }
         this.comissaoFuncionario = valorReal * funcionario.getPercentualComissao();
         this.valorImobiliaria = (valorReal * percImobiliaria) - this.comissaoFuncionario;
@@ -50,7 +50,7 @@ public class Transacao {
 
     public void validarFormaPagamento() throws TransacaoInvalidaException {
         if (this.formaPagamento == null){
-            throw new TransacaoInvalidaException("Forma de pagamento não definida!");
+            throw new TransacaoInvalidaException("Selecione uma forma de pagamento!");
         }
     }
 
