@@ -36,16 +36,16 @@ public class ContratoLocacao extends Transacao {
         calcularRepasses(Imobiliaria.TAXA_IMOBILIARIA_LOCACAO);
 
         getImovel().alterarSituacao(SituacaoImovel.LOCADO);
+
+        contadorContratos++;
+        setNroContrato(contadorContratos);
     }
 
     public void validarGarantiasLocacao() {
-        boolean temFiador = fiadores != null && !fiadores.isEmpty();
-        boolean temDuasIndicacoes = indicacoes != null && indicacoes.size() >= 2;
-
-        if (!temFiador && !temDuasIndicacoes) {
-            throw new IllegalArgumentException(
-                    "A locação exige pelo menos um fiador ou no mínimo duas indicações."
-            );
+        boolean temFiador = (fiadores != null && !fiadores.isEmpty());
+        boolean temDuasIndicacoes = (indicacoes != null && indicacoes.size() >= 2);
+        if (!temFiador || !temDuasIndicacoes) {
+            throw new IllegalArgumentException("É necessário ter ao menos 1 fiador e 2 indicações.");
         }
     }
 

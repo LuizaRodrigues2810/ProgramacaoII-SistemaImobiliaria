@@ -1,42 +1,66 @@
 package controller;
 
 import dao.ImovelDAO;
+
+import java.util.ArrayList;
 import java.util.List;
+
 import model.ClienteProprietario;
 import model.Imobiliaria;
 import model.Imovel;
-import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
-import model.enums.SituacaoImovel;
 import model.exception.ImovelInvalidoException;
 import model.exception.StatusImovelInvalidoException;
 
 public class ImovelController {
-    private final ImovelDAO imovelDAO = new ImovelDAO();
+    private final ImovelDAO imovelDAO;
     private final Imobiliaria imobiliaria;
 
-    public ImovelController(Imobiliaria imobiliaria) {
+    public ImovelController(ImovelDAO imovelDAO, Imobiliaria imobiliaria) {
+        this.imovelDAO = imovelDAO;
         this.imobiliaria = imobiliaria;
     }
 
     public void cadastrarImovel(Imovel imovel) throws ImovelInvalidoException {
-        imobiliaria.salvar(imovel);
-    }
+        if (imovel == null) {
+            throw new ImovelInvalidoException("O imóvel não pode ser nulo.");
+        }
 
-    public List<Imovel> filtrarImoveis(FinalidadeImovel finalidade, SituacaoImovel situacao, CategoriaImovel categoria, String bairro) {
-        throw new UnsupportedOperationException("A implementar");
+        if (!imovel.validarCaracteristicas()) {
+            throw new ImovelInvalidoException("As características do imóvel são inválidas.");
+        }
+
+        imovelDAO.salvar(imovel);
+
+        if (imobiliaria != null) {
+            imobiliaria.adicionarImovel(imovel);
+        }
     }
 
     public List<Imovel> buscarImoveisPorProprietario(ClienteProprietario proprietario) {
-        return imobiliaria.buscarImoveisPorPropietarios(proprietario);
+        if (imovelDAO == null || proprietario == null) {
+            return new ArrayList<>();
+        }
+        return imovelDAO.buscarPorProprietario(proprietario);
+    }
+
+    public Imovel buscarImovelPorCodigo(int codigo) {
+        if (imovelDAO == null) {
+            return null;
+        }
+        return imovelDAO.buscarPorCodigo(codigo);
     }
 
     public void encerrarLocacao(Imovel imovel) throws StatusImovelInvalidoException {
         throw new UnsupportedOperationException("A implementar");
     }
 
-    public void alterarFinalidade(Imovel imovel, FinalidadeImovel novaFinalidade)
-            throws StatusImovelInvalidoException {
-        imobiliaria.alterarFinalidade(imovel, novaFinalidade);
+    public void alterarFinalidade (Imovel imovel, FinalidadeImovel novaFinalidade)
+        throws StatusImovelInvalidoException {
+            if (imovel == null) {
+                throw new StatusImovelInvalidoException("Imóvel não pode ser nulo.");
+            }
+            imovel.alterarFinalidade(novaFinalidade);
     }
 }
+

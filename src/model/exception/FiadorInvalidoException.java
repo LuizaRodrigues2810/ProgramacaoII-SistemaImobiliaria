@@ -1,6 +1,6 @@
 package model.exception;
 
-public class FiadorInvalidoException extends Exception{
+public class FiadorInvalidoException extends ImobiliariaException{
     public FiadorInvalidoException(String mensagem) {
         super(mensagem);
     }

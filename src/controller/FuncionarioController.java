@@ -2,8 +2,11 @@ package controller;
 
 import dao.FuncionarioDAO;
 import dao.TransacaoDAO;
+
 import java.util.List;
+
 import model.Funcionario;
+import model.Imobiliaria;
 import model.Transacao;
 import model.exception.AutenticacaoException;
 import model.exception.FuncionarioDuplicadoException;
@@ -12,10 +15,12 @@ import model.exception.FuncionarioInvalidoException;
 public class FuncionarioController {
     private final FuncionarioDAO funcionarioDAO;
     private final TransacaoDAO transacaoDAO;
+    private final Imobiliaria imobiliaria;
 
-    public FuncionarioController(FuncionarioDAO funcionarioDAO, TransacaoDAO transacaoDAO) {
+    public FuncionarioController(FuncionarioDAO funcionarioDAO, TransacaoDAO transacaoDAO, Imobiliaria imobiliaria) {
         this.funcionarioDAO = funcionarioDAO;
         this.transacaoDAO = transacaoDAO;
+        this.imobiliaria = imobiliaria;
     }
 
     public void cadastrarFuncionario(Funcionario funcionario) throws FuncionarioDuplicadoException, FuncionarioInvalidoException {

@@ -2,6 +2,8 @@ package controller;
 
 import dao.FiadorDAO;
 import model.Fiador;
+import model.exception.FiadorDuplicadoException;
+import model.exception.FiadorInvalidoException;
 
 public class FiadorController {
     private final FiadorDAO fiadorDAO;
@@ -10,8 +12,20 @@ public class FiadorController {
         this.fiadorDAO = fiadorDAO;
     }
 
-    public boolean cadastrarFiador(Fiador fiador) {
-        throw new UnsupportedOperationException("A implementar");
+    public void cadastrarFiador(Fiador fiador) throws FiadorInvalidoException, FiadorDuplicadoException {
+        if (fiador == null) {
+            throw new FiadorInvalidoException("Fiador não pode ser nulo.");
+        }
+        if (fiador.getCpf() == null || fiador.getCpf().isBlank()) {
+            throw new FiadorInvalidoException("CPF do fiador é obrigatório.");
+        }
+
+        Fiador existente = fiadorDAO.buscarPorCpf(fiador.getCpf().trim());
+        if (existente != null) {
+            throw new FiadorDuplicadoException("Já existe um fiador cadastrado com este CPF.");
+        }
+
+        fiadorDAO.salvar(fiador);
     }
 
     public Fiador buscarFiadorPorCpf(String cpf) {

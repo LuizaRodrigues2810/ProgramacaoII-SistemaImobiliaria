@@ -35,8 +35,8 @@ public class Terreno extends Imovel{
         return largura;
     }
 
-    public void setAcliveDeclive(boolean acliveDeclive) {
-        this.possuiAcliveDeclive = acliveDeclive;
+    public void setPossuiAcliveDeclive(boolean possuiAcliveDeclive) {
+        this.possuiAcliveDeclive = possuiAcliveDeclive;
     }
 
     public void setComprimento(double comprimento) {

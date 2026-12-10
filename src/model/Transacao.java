@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 public abstract class Transacao {
 
-    private static int contadorContratos = 0;
+    protected static int contadorContratos = 0;
     private int nroContrato = 0;
     protected double valorImobiliaria;
     protected double comissaoFuncionario;
@@ -72,6 +72,10 @@ public abstract class Transacao {
 
     public int getNroContrato() {
         return nroContrato;
+    }
+
+    protected void setNroContrato(int nroContrato) {
+        this.nroContrato = nroContrato;
     }
 
     public double getValorImobiliaria() {
