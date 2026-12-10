@@ -9,14 +9,29 @@ public class TransacaoDAO {
     private final List<Transacao> transacoes = new ArrayList<>();
 
     public void salvar(Transacao transacao) {
-        throw new UnsupportedOperationException("A implementar");
+        if (transacao != null){
+            this.transacoes.add(transacao);
+        }
     }
 
     public List<Transacao> listarTodos() {
-        throw new UnsupportedOperationException("A implementar");
+        return new ArrayList<>(this.transacoes);
     }
 
     public List<Transacao> buscarPorFuncionarioNoPeriodo(Funcionario funcionario, int mes, int ano) {
-        throw new UnsupportedOperationException("A implementar");
+        List<Transacao> transacoesDoPeriodo = new ArrayList<>();
+        if (funcionario == null || funcionario.getCpf() == null){
+            return transacoesDoPeriodo;
+        }
+        for (Transacao t : this.transacoes) {
+            if (t.getFuncionario() != null && t.getDataTransacao() != null){
+                if (funcionario.getCpf().equals(t.getFuncionario().getCpf())
+                        && t.getDataTransacao().getMonthValue() == mes
+                        && t.getDataTransacao().getYear() == ano){
+                    transacoesDoPeriodo.add(t);
+                }
+            }
+        }
+        return transacoesDoPeriodo;
     }
 }
