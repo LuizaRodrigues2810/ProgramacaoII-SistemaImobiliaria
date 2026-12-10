@@ -78,4 +78,9 @@ public class Endereco {
     public void setCep(String cep) {
         this.cep = cep;
     }
+
+    @Override
+    public String toString(){
+        return getEnderecoCompleto();
+    }
 }

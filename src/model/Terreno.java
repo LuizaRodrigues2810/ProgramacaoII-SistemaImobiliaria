@@ -47,7 +47,6 @@ public class Terreno extends Imovel{
         this.largura = largura;
     }
 
-    //criar o construtor, getters e setters
     @Override
     public String gerarFichaDetalhada(){
         return super.gerarFichaDetalhada() +
@@ -58,21 +57,9 @@ public class Terreno extends Imovel{
     }
     @Override
     public boolean validarCaracteristicas(){
-        if (!super.validarCaracteristicas()) {
-            return false;
-        }
-        if (getLargura() == null || getLargura() <= 0) {
-            return false;
-        }
-        if (getComprimento() == null || getComprimento() <= 0) {
-            return false;
-        }
-        if (getPossuiAcliveDeclive() == null) {
-            return false;
-        }
-        if (Math.abs(getArea() - (getLargura() * getComprimento())) > 0.01) {
-            return false;
-        }
-        return true;
+            if (!super.validarCaracteristicas()) {
+                return false;
+            }
+            return getLargura() > 0 && getComprimento() > 0;
     }
 }

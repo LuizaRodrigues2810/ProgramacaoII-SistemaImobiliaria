@@ -137,8 +137,20 @@ public abstract class Imovel {
             throw new StatusImovelInvalidoException("Imovel inválido");
         }
     }
+    private String formatarProprietarios() {
+        if (proprietarios == null || proprietarios.isEmpty()) {
+            return "Nenhum";
+        }
+
+        String resultado = "";
+        for (ClienteProprietario p : proprietarios) {
+            resultado = resultado + "\n  - " + p.getResumoProprietario();
+        }
+        return resultado;
+    }
     public String gerarFichaDetalhada() {
-        return  "\nCategoria: " + categoria +
+        return "\nCódigo: " + codigo +
+                "\nCategoria: " + categoria +
                 "\nFinalidade: " + finalidade +
                 "\nSituação: " + situacao +
                 "\nData de construção: " + dataConstrucao +
@@ -146,7 +158,7 @@ public abstract class Imovel {
                 "\nÁrea: " + area + " m²" +
                 "\nEndereço: " + endereco +
                 "\nValor sugerido: R$ " + valorSugerido +
-                "\nProprietários: " + proprietarios;
+                "\nProprietários:" + formatarProprietarios();
     }
 
     public  boolean validarCaracteristicas(){
