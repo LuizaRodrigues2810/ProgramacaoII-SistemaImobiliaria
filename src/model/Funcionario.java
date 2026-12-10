@@ -54,23 +54,25 @@ public class Funcionario {
     }
 
     private String criptografarSenha(String senhaPlana) {
-        
-        // cifra de césar = caractere(i) + 3
-        throw new UnsupportedOperationException("A implementar");
+        String senhaCifrada = "";
+        for (int i = 0; i < senhaPlana.length(); i++){
+            senhaCifrada += (char) (senhaPlana.charAt(i) + 3);
+        }
+        return senhaCifrada;
     }
 
     public void definirSenha(String senhaPlana) throws FuncionarioInvalidoException {
         if (senhaPlana == null || senhaPlana.isBlank()){
             throw new FuncionarioInvalidoException("Digite uma senha válida!");
         }
-        this.senhaCriptografada = senhaPlana;
+        this.senhaCriptografada = criptografarSenha(senhaPlana);
     }
 
     public void autenticar(String senhaPlana) throws AutenticacaoException {
         if (senhaPlana == null || senhaPlana.isBlank()){
             throw new AutenticacaoException("Digite sua senha para entrar!");
         }
-        if (!this.senhaCriptografada.equals(senhaPlana)){
+        if (!this.senhaCriptografada.equals(criptografarSenha(senhaPlana))){
             throw new AutenticacaoException("Senha incorreta!");
         }
     }
