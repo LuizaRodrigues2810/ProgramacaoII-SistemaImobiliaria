@@ -4,20 +4,16 @@ import java.util.List;
 import model.enums.Sexo;
 import model.enums.EstadoCivil;
 
-public abstract class Cliente {
-    private String nome;
-    private String cpf;
-    private Endereco endereco;
+public abstract class Cliente extends Pessoa{
     private List<String> telefones;
     private String email;
     private Sexo sexo;
     private EstadoCivil estadoCivil;
     private String profissao;
 
-    protected Cliente(String nome, String cpf, Endereco endereco, List<String> telefones, String email, Sexo sexo, EstadoCivil estadoCivil, String profissao) {
-        this.nome = nome;
-        this.cpf = cpf;
-        this.endereco = endereco;
+    protected Cliente(String nome, String cpf, Endereco endereco, List<String> telefones, String email,
+                      Sexo sexo, EstadoCivil estadoCivil, String profissao) {
+        super(nome, cpf, endereco);
         this.telefones = telefones;
         this.email = email;
         this.sexo = sexo;
@@ -27,18 +23,6 @@ public abstract class Cliente {
 
     public void adicionarTelefone(String telefone) {
         throw new UnsupportedOperationException("A implementar");
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public Endereco getEndereco() {
-        return endereco;
     }
 
     public List<String> getTelefones() {
@@ -59,14 +43,6 @@ public abstract class Cliente {
 
     public String getProfissao() {
         return profissao;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
     }
 
     public void setTelefones(List<String> telefones) {

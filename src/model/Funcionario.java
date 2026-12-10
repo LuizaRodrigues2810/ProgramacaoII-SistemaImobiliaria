@@ -4,10 +4,7 @@ import java.time.LocalDate;
 import model.exception.AutenticacaoException;
 import model.exception.FuncionarioInvalidoException;
 
-public class Funcionario {
-    private String nome;
-    private String cpf;
-    private Endereco endereco;
+public class Funcionario extends Pessoa {
     private String telefone;
     private String telefoneContato;
     private String telefoneCelular;
@@ -34,10 +31,7 @@ public class Funcionario {
         if (percentualComissao < 0 || percentualComissao > 1){
             throw new FuncionarioInvalidoException("O percentual de comissão informado é inválido!");
         }
-
-        this.nome = nome;
-        this.cpf = cpf;
-        this.endereco = endereco;
+        super(nome, cpf, endereco);
         this.telefone = telefone;
         this.telefoneContato = telefoneContato;
         this.telefoneCelular = telefoneCelular;
@@ -77,18 +71,6 @@ public class Funcionario {
         }
     }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public Endereco getEndereco() {
-        return endereco;
-    }
-
     public String getTelefone() {
         return telefone;
     }
@@ -119,14 +101,6 @@ public class Funcionario {
 
     public String getUsuarioLogin() {
         return usuarioLogin;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
     }
 
     public void setTelefone(String telefone) {
