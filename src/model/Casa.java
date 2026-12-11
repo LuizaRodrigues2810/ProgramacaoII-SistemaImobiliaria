@@ -10,10 +10,10 @@ public class Casa extends ImovelResidencial{
     public Casa(CategoriaImovel categoria,
                 FinalidadeImovel finalidade, SituacaoImovel situacao,
                 LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
-                Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdSuites, int qtdQuartos,
+                Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites,
                 int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao) {
         super(finalidade,situacao,dataConstrucao,dataAnuncio,area,endereco,valorSugerido,proprietarios,
-                qtdSuites,qtdQuartos,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
+                qtdQuartos,qtdSuites,qtdSalasEstar,salasJantar,vagasGaragem,armarioEmbutido,descricao);
         this.categoria = CategoriaImovel.CASA;
     }
     @Override

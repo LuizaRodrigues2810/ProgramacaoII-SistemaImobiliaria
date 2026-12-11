@@ -37,8 +37,6 @@ public class ContratoLocacao extends Transacao {
 
         getImovel().alterarSituacao(SituacaoImovel.LOCADO);
 
-        contadorContratos++;
-        setNroContrato(contadorContratos);
     }
 
     public void validarGarantiasLocacao() {

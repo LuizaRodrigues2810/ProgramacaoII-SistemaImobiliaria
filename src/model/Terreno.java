@@ -49,7 +49,7 @@ public class Terreno extends Imovel{
 
     @Override
     public String gerarFichaDetalhada(){
-        return super.gerarFichaDetalhada() +
+        return super.gerarFichaBase() +
                 "\nLargura: " + getLargura() +
                 "\nComprimento: " + getComprimento() +
                 "\nAclive / Declive: " + getPossuiAcliveDeclive();
@@ -57,7 +57,7 @@ public class Terreno extends Imovel{
     }
     @Override
     public boolean validarCaracteristicas(){
-            if (!super.validarCaracteristicas()) {
+            if (!super.validarCaracteristicasBase()) {
                 return false;
             }
             return getLargura() > 0 && getComprimento() > 0;

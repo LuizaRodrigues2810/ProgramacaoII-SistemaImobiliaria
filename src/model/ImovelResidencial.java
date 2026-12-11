@@ -18,7 +18,7 @@ public abstract class ImovelResidencial extends Imovel {
 
     protected ImovelResidencial(FinalidadeImovel finalidade, SituacaoImovel situacao,
                              LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
-                             Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdSuites,int qtdQuartos,
+                             Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios,int qtdQuartos, int qtdSuites,
                              int qtdSalasEstar,int salasJantar,int vagasGaragem,boolean armarioEmbutido,String descricao) {
         super(finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
         this.qtdQuartos = qtdQuartos;
@@ -86,7 +86,7 @@ public abstract class ImovelResidencial extends Imovel {
 
     @Override
     public String gerarFichaDetalhada() {
-        return super.gerarFichaDetalhada()+
+        return super.gerarFichaBase() +
                 "\nQuantidade de quartos: " + getQtdQuartos() +
                 "\nQuantidade de suítes: " + getQtdSuites()+
                 "\nSalas de estar: " + getQtdSalasEstar() +
@@ -95,14 +95,13 @@ public abstract class ImovelResidencial extends Imovel {
                 "\nArmários embutidos: " + getArmarioEmbutido() +
                 "\nDescrição: " + getDescricao();
     }
-    //precisa criar construtor, getters e setters
-
     public String formatarComodosResidenciais(){
         return "";
     }
+
     @Override
     public boolean validarCaracteristicas(){
-        if (!super.validarCaracteristicas()) {
+        if (!super.validarCaracteristicasBase()) {
             return false;
         }
         if (getQtdQuartos() == null || getQtdQuartos() < 1) {

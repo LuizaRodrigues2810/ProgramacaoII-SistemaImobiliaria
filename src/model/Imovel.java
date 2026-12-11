@@ -99,6 +99,7 @@ public abstract class Imovel {
     public int getCodigo(){
         return this.codigo;
     }
+
     public void setValorSugerido(Double valorSugerido) {
         this.valorSugerido = valorSugerido;
     }
@@ -106,6 +107,7 @@ public abstract class Imovel {
     public void setProprietarios(List<ClienteProprietario> proprietarios) {
         this.proprietarios = proprietarios;
     }
+
     public void alterarSituacao(SituacaoImovel novaSituacao) throws StatusImovelInvalidoException {
         if(novaSituacao == null){
             throw new StatusImovelInvalidoException("A nova situação do imóvel não pode ser nula.");
@@ -148,7 +150,9 @@ public abstract class Imovel {
         }
         return resultado;
     }
-    public String gerarFichaDetalhada() {
+    public abstract String gerarFichaDetalhada();
+
+    protected String gerarFichaBase() {
         return "\nCódigo: " + codigo +
                 "\nCategoria: " + categoria +
                 "\nFinalidade: " + finalidade +
@@ -161,7 +165,9 @@ public abstract class Imovel {
                 "\nProprietários:" + formatarProprietarios();
     }
 
-    public  boolean validarCaracteristicas(){
+    public abstract boolean validarCaracteristicas();
+
+    protected boolean validarCaracteristicasBase(){
         if (getArea() == null || getArea() <= 0) {
             return false;
         }

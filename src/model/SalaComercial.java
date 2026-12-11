@@ -37,16 +37,17 @@ public class SalaComercial extends Imovel{
     public void setQtdComodos(Integer qtdComodos) {
         this.qtdComodos = qtdComodos;
     }
-    //criar o construtor, getters e setters
+
+
     @Override
     public String gerarFichaDetalhada(){
-        return super.gerarFichaDetalhada()+
+        return super.gerarFichaBase()+
                 "\nQuantidade de banheiros:"+getQtdBanheiros()+
                 "\nQuantidade de comodos:"+getQtdComodos();
     }
     @Override
     public boolean validarCaracteristicas(){
-        if (!super.validarCaracteristicas()) {
+        if (!super.validarCaracteristicasBase()) {
             return false;
         }
 
