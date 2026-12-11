@@ -49,9 +49,11 @@ public class Apartamento extends ImovelResidencial{
     public Integer getAndar() {
         return andar;
     }
+
     @Override
     public String gerarFichaDetalhada(){
-        return "\nAndar:"+getAndar()+
+        return super.gerarFichaDetalhada() +
+                "\nAndar:"+getAndar()+
                 "\nValor do condomínio:"+getValorCondominio()+
                 "\nPortaria 24 Horas:"+getPortaria24Hrs();
 
