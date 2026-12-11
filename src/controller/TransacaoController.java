@@ -1,12 +1,10 @@
 package controller;
 
 import dao.TransacaoDAO;
-import model.ContratoLocacao;
-import model.Imobiliaria;
-import model.Imovel;
-import model.Transacao;
+import model.*;
 import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
+import model.exception.ImovelInvalidoException;
 import model.exception.StatusImovelInvalidoException;
 import model.exception.TransacaoInvalidaException;
 
@@ -17,7 +15,8 @@ public class TransacaoController {
         this.transacaoDAO = transacaoDAO;
     }
 
-    public void registrarTransacao(Transacao transacao) throws StatusImovelInvalidoException, TransacaoInvalidaException {
+    public void registrarTransacao(Transacao transacao) throws StatusImovelInvalidoException, TransacaoInvalidaException
+    , ImovelInvalidoException {
         if (transacao == null){
             throw new TransacaoInvalidaException("Dados da negociação não foram informados!");
         }
@@ -42,22 +41,26 @@ public class TransacaoController {
             throw new StatusImovelInvalidoException("Este imóvel já foi vendido ou alugado!");
         }
 
-        if (transacao instanceof ContratoLocacao) {
+
+        if (transacao instanceof ContratoLocacao locacao) {
             if (imovel.getFinalidade() != FinalidadeImovel.LOCACAO) {
                 throw new TransacaoInvalidaException("Este imóvel está anunciado apenas para venda, não pode ser alugado!");
             }
-            ContratoLocacao locacao = (ContratoLocacao) transacao;
             locacao.validarFormaPagamento();
             locacao.validarGarantiasLocacao();
             locacao.calcularRepasses(Imobiliaria.TAXA_IMOBILIARIA_LOCACAO);
-            imovel.alterarSituacao(SituacaoImovel.LOCADO);
         } else {
             if (imovel.getFinalidade() != FinalidadeImovel.VENDA) {
                 throw new TransacaoInvalidaException("Este imóvel está anunciado apenas para aluguel, não pode ser vendido!");
             }
             transacao.validarFormaPagamento();
             transacao.calcularRepasses(Imobiliaria.TAXA_IMOBILIARIA_VENDA);
-            imovel.alterarSituacao(SituacaoImovel.VENDIDO);
+        }
+
+        if (transacao instanceof ContratoVenda venda) {
+            venda.registrarEscritura();
+        } else {
+            imovel.alterarSituacao(SituacaoImovel.LOCADO);
         }
 
         transacao.atribuirNumeroContrato();

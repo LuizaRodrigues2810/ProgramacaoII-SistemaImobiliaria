@@ -12,7 +12,21 @@ public class Indicacao {
     }
 
     public String getResumoIndicacao() {
-        throw new UnsupportedOperationException("A implementar");
+        String nomeExibicao;
+        if (this.nome != null && !this.nome.isBlank()) {
+            nomeExibicao = this.nome.trim();
+        } else {
+            nomeExibicao = "Nome não informado";
+        }
+
+        String telefoneExibicao;
+        if (this.telefone != null && !this.telefone.isBlank()) {
+            telefoneExibicao = this.telefone.trim();
+        } else {
+            telefoneExibicao = "Telefone não informado";
+        }
+
+        return nomeExibicao + " (" + telefoneExibicao + ")";
     }
 
     public String getNome() {

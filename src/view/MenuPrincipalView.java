@@ -1,17 +1,25 @@
 package view;
 
-import javax.swing.*;
 import java.awt.GridLayout;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import model.Funcionario;
 
-public class MenuPrincipal {
+public class MenuPrincipalView {
     private final LoginView loginView;
     private final ImovelView imovelView;
     private final ClienteView clienteView;
     private final FuncionarioView funcionarioView;
     private final FiadorView fiadorView;
     private final TransacaoView transacaoView;
+    private Funcionario funcionarioLogado;
 
-    public MenuPrincipal(LoginView loginView, ImovelView imovelView, ClienteView clienteView, FuncionarioView funcionarioView, FiadorView fiadorView, TransacaoView transacaoView) {
+    public MenuPrincipalView(LoginView loginView, ImovelView imovelView, ClienteView clienteView,
+                             FuncionarioView funcionarioView, FiadorView fiadorView, TransacaoView transacaoView) {
         this.loginView = loginView;
         this.imovelView = imovelView;
         this.clienteView = clienteView;
@@ -20,13 +28,20 @@ public class MenuPrincipal {
         this.transacaoView = transacaoView;
     }
 
-    public void exibir(){
-        JFrame janela = new JFrame("Sistema Imobiliária");
-        janela.setSize(400,400);
+    public void exibir(Funcionario funcionarioLogado) {
+        this.funcionarioLogado = funcionarioLogado;
+
+        String nomeUsuario = "Usuário";
+        if (funcionarioLogado != null && funcionarioLogado.getNome() != null && !funcionarioLogado.getNome().isBlank()) {
+            nomeUsuario = funcionarioLogado.getNome().trim();
+        }
+
+        JFrame janela = new JFrame("Sistema Imobiliária - " + nomeUsuario);
+        janela.setSize(400, 420);
         janela.setLocationRelativeTo(null);
         janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JLabel titulo = new JLabel("Sistema Imobiliaria", SwingConstants.CENTER);
+        JLabel titulo = new JLabel("Sistema Imobiliária (" + nomeUsuario + ")", SwingConstants.CENTER);
 
         JButton buttonImoveis = new JButton("Imóveis");
         JButton buttonClientes = new JButton("Clientes");
@@ -39,11 +54,10 @@ public class MenuPrincipal {
         buttonClientes.addActionListener(e -> clienteView.exibir());
         buttonFuncionarios.addActionListener(e -> funcionarioView.exibir());
         buttonFiadores.addActionListener(e -> fiadorView.exibir());
-        buttonTransacoes.addActionListener(e -> transacaoView.exibir(null));
+        buttonTransacoes.addActionListener(e -> transacaoView.exibir(this.funcionarioLogado));
         buttonSair.addActionListener(e -> System.exit(0));
 
         JPanel painel = new JPanel(new GridLayout(0, 1, 10, 10));
-
         painel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         painel.add(titulo);
@@ -55,7 +69,6 @@ public class MenuPrincipal {
         painel.add(buttonSair);
 
         janela.add(painel);
-
         janela.setVisible(true);
     }
 }

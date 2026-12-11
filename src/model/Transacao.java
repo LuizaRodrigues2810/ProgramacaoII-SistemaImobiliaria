@@ -55,8 +55,6 @@ public abstract class Transacao {
         this.imovel = imovel;
         this.clienteUsuario = clienteUsuario;
         this.funcionario = funcionario;
-
-        atribuirNumeroContrato();
     }
 
     public final void atribuirNumeroContrato() {

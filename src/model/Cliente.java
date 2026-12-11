@@ -17,7 +17,6 @@ public abstract class Cliente extends Pessoa {
 
     protected Cliente(String nome, String cpf, Endereco endereco, List<String> telefones, String email,
                       Sexo sexo, EstadoCivil estadoCivil, String profissao) {
-        // nome, cpf e endereço pertencem à Pessoa; validamos antes de repassar
         super(validarTexto(nome, "Nome"),
                 validarTexto(cpf, "CPF"),
                 Objects.requireNonNull(endereco, "Endereço é obrigatório."));
@@ -46,7 +45,6 @@ public abstract class Cliente extends Pessoa {
         telefones.remove(telefone);
     }
 
-    // Devolve uma cópia que não pode ser alterada (encapsulamento)
     public List<String> getTelefones() {
         return List.copyOf(telefones);
     }
