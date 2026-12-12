@@ -48,7 +48,6 @@ public class Principal {
                 fiadorDAO
         );
         MenuPrincipalView menuPrincipalView = new MenuPrincipalView(
-                null,
                 imovelView,
                 clienteView,
                 funcionarioView,

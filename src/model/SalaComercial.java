@@ -10,8 +10,8 @@ import java.util.List;
 public class SalaComercial extends Imovel{
     private Integer qtdBanheiros;
     private Integer qtdComodos;
-    //FALTA A FICHA
-    public SalaComercial(CategoriaImovel categoria, FinalidadeImovel finalidade,
+
+    public SalaComercial(FinalidadeImovel finalidade,
                          SituacaoImovel situacao, LocalDate dataConstrucao,
                          LocalDate dataAnuncio, Double area, Endereco endereco,
                          Double valorSugerido, List<ClienteProprietario> proprietarios, Integer qtdBanheiros,

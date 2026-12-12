@@ -216,7 +216,6 @@ public class ImovelView {
         }
 
         return new Casa(
-                CategoriaImovel.CASA,
                 finalidade,
                 situacao,
                 dataConstrucao,
@@ -277,7 +276,6 @@ public class ImovelView {
         }
 
         return new Apartamento(
-                CategoriaImovel.APARTAMENTO,
                 finalidade,
                 situacao,
                 dataConstrucao,
@@ -317,7 +315,6 @@ public class ImovelView {
         }
 
         return new SalaComercial(
-                CategoriaImovel.SALA_COMERCIAL,
                 finalidade,
                 situacao,
                 dataConstrucao,
@@ -402,7 +399,7 @@ public class ImovelView {
 
         int res = JOptionPane.showConfirmDialog(null, form, "Filtrar Imóveis", JOptionPane.OK_CANCEL_OPTION);
         if (res == JOptionPane.OK_OPTION) {
-            List<Imovel> lista = imovelDAO.filtrar(
+            List<Imovel> lista = imovelController.filtrarImoveis(
                     (FinalidadeImovel) comboFinalidade.getSelectedItem(),
                     (SituacaoImovel) comboSituacao.getSelectedItem(),
                     (CategoriaImovel) comboCategoria.getSelectedItem(),
@@ -470,4 +467,3 @@ public class ImovelView {
         }
     }
 }
-

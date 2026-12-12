@@ -5,6 +5,8 @@ import model.Fiador;
 import model.exception.FiadorDuplicadoException;
 import model.exception.FiadorInvalidoException;
 
+import java.util.List;
+
 public class FiadorController {
     private final FiadorDAO fiadorDAO;
 
@@ -34,5 +36,10 @@ public class FiadorController {
         } else {
             return fiadorDAO.buscarPorCpf(cpf.trim());
         }
+    }
+
+    public List<Fiador> listarFiadores() {
+        // O controller só repassa o pedido; quem guarda a lista é o DAO
+        return fiadorDAO.listarTodos();
     }
 }

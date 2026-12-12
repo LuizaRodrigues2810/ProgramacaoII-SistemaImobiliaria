@@ -10,7 +10,6 @@ import javax.swing.SwingConstants;
 import model.Funcionario;
 
 public class MenuPrincipalView {
-    private final LoginView loginView;
     private final ImovelView imovelView;
     private final ClienteView clienteView;
     private final FuncionarioView funcionarioView;
@@ -18,9 +17,8 @@ public class MenuPrincipalView {
     private final TransacaoView transacaoView;
     private Funcionario funcionarioLogado;
 
-    public MenuPrincipalView(LoginView loginView, ImovelView imovelView, ClienteView clienteView,
+    public MenuPrincipalView(ImovelView imovelView, ClienteView clienteView,
                              FuncionarioView funcionarioView, FiadorView fiadorView, TransacaoView transacaoView) {
-        this.loginView = loginView;
         this.imovelView = imovelView;
         this.clienteView = clienteView;
         this.funcionarioView = funcionarioView;

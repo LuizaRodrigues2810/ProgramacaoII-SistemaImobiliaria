@@ -7,8 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class Casa extends ImovelResidencial{
-    public Casa(CategoriaImovel categoria,
-                FinalidadeImovel finalidade, SituacaoImovel situacao,
+    public Casa(FinalidadeImovel finalidade, SituacaoImovel situacao,
                 LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
                 Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites,
                 int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao) {

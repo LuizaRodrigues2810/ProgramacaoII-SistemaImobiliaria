@@ -52,7 +52,6 @@ public class PrincipalComLogin {
         );
 
         MenuPrincipalView menuPrincipalView = new MenuPrincipalView(
-                null,
                 imovelView,
                 clienteView,
                 funcionarioView,

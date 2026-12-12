@@ -8,6 +8,7 @@ import java.util.List;
 import model.ClienteProprietario;
 import model.Imobiliaria;
 import model.Imovel;
+import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
 import model.exception.ImovelInvalidoException;
@@ -36,6 +37,15 @@ public class ImovelController {
         if (imobiliaria != null) {
             imobiliaria.adicionarImovel(imovel);
         }
+    }
+    public List<Imovel> filtrarImoveis(FinalidadeImovel finalidade, SituacaoImovel situacao,
+                                       CategoriaImovel categoria, String bairro) {
+
+        if (imovelDAO == null) {
+            return new ArrayList<>();
+        }
+        // O controller só repassa o pedido; quem filtra de verdade é o DAO
+        return imovelDAO.filtrar(finalidade, situacao, categoria, bairro);
     }
 
     public List<Imovel> buscarImoveisPorProprietario(ClienteProprietario proprietario) {

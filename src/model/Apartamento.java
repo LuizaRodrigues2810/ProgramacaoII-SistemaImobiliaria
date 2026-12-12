@@ -11,8 +11,7 @@ public class Apartamento extends ImovelResidencial{
     private Double valorCondominio;
     private Boolean portaria24Hrs;
 
-    public Apartamento(CategoriaImovel categoria,
-                       FinalidadeImovel finalidade, SituacaoImovel situacao,
+    public Apartamento(FinalidadeImovel finalidade, SituacaoImovel situacao,
                        LocalDate dataConstrucao, LocalDate dataAnuncio, Double area,
                        Endereco endereco, Double valorSugerido, List<ClienteProprietario> proprietarios, int qtdQuartos, int qtdSuites,
                        int qtdSalasEstar, int salasJantar, int vagasGaragem, boolean armarioEmbutido, String descricao,

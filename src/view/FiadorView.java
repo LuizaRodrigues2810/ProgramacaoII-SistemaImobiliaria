@@ -1,7 +1,6 @@
 package view;
 
 import controller.FiadorController;
-import dao.FiadorDAO;
 import model.Endereco;
 import model.Fiador;
 import model.exception.FiadorDuplicadoException;
@@ -13,11 +12,9 @@ import java.util.List;
 
 public class FiadorView {
     private final FiadorController fiadorController;
-    private final FiadorDAO fiadorDAO;
 
     public FiadorView(FiadorController fiadorController) {
         this.fiadorController = fiadorController;
-        this.fiadorDAO = null;
     }
 
     public void exibir() {
@@ -142,23 +139,19 @@ public class FiadorView {
     }
 
     private void listar() {
-        if (this.fiadorDAO == null) {
-            JOptionPane.showMessageDialog(null, "Informe o FiadorDAO no construtor para listar todos.");
+        List<Fiador> lista = fiadorController.listarFiadores();
+        if (lista.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Nenhum fiador cadastrado.");
         } else {
-            List<Fiador> lista = this.fiadorDAO.listarTodos();
-            if (lista.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Nenhum fiador cadastrado.");
-            } else {
-                StringBuilder texto = new StringBuilder();
-                for (Fiador f : lista) {
-                    texto.append("- ")
-                            .append(f.getNome())
-                            .append(" | CPF: ").append(f.getCpf())
-                            .append(" | Telefone: ").append(f.getTelefone())
-                            .append("\n");
-                }
-                JOptionPane.showMessageDialog(null, texto.toString());
+            StringBuilder texto = new StringBuilder();
+            for (Fiador f : lista) {
+                texto.append("- ")
+                        .append(f.getNome())
+                        .append(" | CPF: ").append(f.getCpf())
+                        .append(" | Telefone: ").append(f.getTelefone())
+                        .append("\n");
             }
+            JOptionPane.showMessageDialog(null, texto.toString());
         }
     }
 }
