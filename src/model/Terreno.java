@@ -57,9 +57,6 @@ public class Terreno extends Imovel{
     }
     @Override
     public boolean validarCaracteristicas(){
-            if (!super.validarCaracteristicasBase()) {
-                return false;
-            }
-            return getLargura() > 0 && getComprimento() > 0;
+            return getLargura() <= 0  || getComprimento() <= 0;
     }
 }
