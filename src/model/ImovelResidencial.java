@@ -1,6 +1,5 @@
 package model;
 
-import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
 import model.enums.SituacaoImovel;
 
