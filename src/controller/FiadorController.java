@@ -23,12 +23,16 @@ public class FiadorController {
         Fiador existente = fiadorDAO.buscarPorCpf(fiador.getCpf().trim());
         if (existente != null) {
             throw new FiadorDuplicadoException("Já existe um fiador cadastrado com este CPF.");
+        } else {
+            fiadorDAO.salvar(fiador);
         }
-
-        fiadorDAO.salvar(fiador);
     }
 
     public Fiador buscarFiadorPorCpf(String cpf) {
-        throw new UnsupportedOperationException("A implementar");
+        if (cpf == null || cpf.isBlank()) {
+            return null;
+        } else {
+            return fiadorDAO.buscarPorCpf(cpf.trim());
+        }
     }
 }

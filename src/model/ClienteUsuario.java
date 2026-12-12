@@ -11,6 +11,25 @@ public class ClienteUsuario extends Cliente {
     }
 
     public String getResumoUsuario() {
-        throw new UnsupportedOperationException("A implementar");
+        String nomeExibicao;
+        if (getNome() != null && !getNome().isBlank()) {
+            nomeExibicao = getNome().trim();
+        } else {
+            nomeExibicao = "Nome não informado";
+        }
+
+        String cpfExibicao;
+        if (getCpf() != null && !getCpf().isBlank()) {
+            cpfExibicao = getCpf().trim();
+        } else {
+            cpfExibicao = "CPF não informado";
+        }
+
+        return nomeExibicao + " (CPF: " + cpfExibicao + ")";
+    }
+
+    @Override
+    public String toString() {
+        return getResumoUsuario();
     }
 }

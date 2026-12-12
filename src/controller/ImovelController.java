@@ -9,6 +9,7 @@ import model.ClienteProprietario;
 import model.Imobiliaria;
 import model.Imovel;
 import model.enums.FinalidadeImovel;
+import model.enums.SituacaoImovel;
 import model.exception.ImovelInvalidoException;
 import model.exception.StatusImovelInvalidoException;
 
@@ -52,7 +53,10 @@ public class ImovelController {
     }
 
     public void encerrarLocacao(Imovel imovel) throws StatusImovelInvalidoException {
-        throw new UnsupportedOperationException("A implementar");
+        if (imovel == null) {
+            throw new StatusImovelInvalidoException("Imóvel não pode ser nulo.");
+        }
+        imovel.alterarSituacao(SituacaoImovel.DISPONIVEL);
     }
 
     public void alterarFinalidade (Imovel imovel, FinalidadeImovel novaFinalidade)
