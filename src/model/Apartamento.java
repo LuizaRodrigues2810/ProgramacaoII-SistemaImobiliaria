@@ -6,7 +6,6 @@ import model.enums.SituacaoImovel;
 
 import java.time.LocalDate;
 import java.util.List;
-//ESTA OK
 public class Apartamento extends ImovelResidencial{
     private Integer andar;
     private Double valorCondominio;
@@ -60,15 +59,7 @@ public class Apartamento extends ImovelResidencial{
     }
     @Override
     public boolean validarCaracteristicas(){
-        if (!super.validarCaracteristicas()) {
-            return false;
-        }
-        if (getAndar() == null || getAndar() < 0) {
-            return false;
-        }
-        if (getValorCondominio() == null || getValorCondominio() < 0) {
-            return false;
-        }
-        return true;
+        return getArea() < 1 || getQtdSuites() < 0 || getVagasGaragem() < 0 || getAndar() < 0
+                || getValorCondominio() < 0;
     }
 }

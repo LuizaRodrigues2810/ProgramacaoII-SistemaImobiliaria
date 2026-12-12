@@ -167,23 +167,4 @@ public abstract class Imovel {
 
     public abstract boolean validarCaracteristicas();
 
-    protected boolean validarCaracteristicasBase(){
-        if (getArea() == null || getArea() <= 0) {
-            return false;
-        }
-        if (getEndereco() == null) {
-            return false;
-        }
-        if (getDataAnuncio() == null) {
-            return false;
-        }
-        if (getValorSugerido() == null || getValorSugerido() <= 0) {
-            return false;
-        }
-        if (getProprietarios() == null || getProprietarios().isEmpty()) {
-            return false;
-        }
-        return true;
-    }
-
 }

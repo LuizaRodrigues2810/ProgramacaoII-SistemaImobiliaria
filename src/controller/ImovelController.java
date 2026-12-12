@@ -26,7 +26,7 @@ public class ImovelController {
             throw new ImovelInvalidoException("O imóvel não pode ser nulo.");
         }
 
-        if (!imovel.validarCaracteristicas()) {
+        if (imovel.validarCaracteristicas()) {
             throw new ImovelInvalidoException("As características do imóvel são inválidas.");
         }
 

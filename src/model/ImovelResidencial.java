@@ -98,21 +98,4 @@ public abstract class ImovelResidencial extends Imovel {
     public String formatarComodosResidenciais(){
         return "";
     }
-
-    @Override
-    public boolean validarCaracteristicas(){
-        if (!super.validarCaracteristicasBase()) {
-            return false;
-        }
-        if (getQtdQuartos() == null || getQtdQuartos() < 1) {
-            return false;
-        }
-        if (getQtdSuites() == null || getQtdSuites() < 0) {
-            return false;
-        }
-        if (getVagasGaragem() == null || getVagasGaragem() < 0) {
-            return false;
-        }
-        return true;
-    }
 }
