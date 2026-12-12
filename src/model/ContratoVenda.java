@@ -11,11 +11,9 @@ public class ContratoVenda extends Transacao {
 
     public ContratoVenda(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento,
                          Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario)
-            throws TransacaoInvalidaException, ImovelInvalidoException, StatusImovelInvalidoException {
+            throws TransacaoInvalidaException {
         super(dataTransacao, valorReal, formaPagamento, imovel, clienteUsuario, funcionario);
         validarFormaPagamento();
-        calcularRepasses(Imobiliaria.TAXA_IMOBILIARIA_VENDA);
-        registrarEscritura();
     }
 
     @Override

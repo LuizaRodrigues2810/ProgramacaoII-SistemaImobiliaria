@@ -1,8 +1,6 @@
 package model;
 
 import model.enums.FormaPagamento;
-import model.enums.SituacaoImovel;
-import model.exception.StatusImovelInvalidoException;
 import model.exception.TransacaoInvalidaException;
 
 import java.time.LocalDate;
@@ -16,8 +14,8 @@ public class ContratoLocacao extends Transacao {
 
     public ContratoLocacao(LocalDate dataTransacao, double valorReal, FormaPagamento formaPagamento,
                            Imovel imovel, ClienteUsuario clienteUsuario, Funcionario funcionario,
-                           List<Fiador> fiadores, List<Indicacao> indicacoes) throws StatusImovelInvalidoException,
-            TransacaoInvalidaException {
+                           List<Fiador> fiadores, List<Indicacao> indicacoes)
+            throws TransacaoInvalidaException {
         super(dataTransacao, valorReal, formaPagamento, imovel, clienteUsuario, funcionario);
         if (fiadores != null) {
             this.fiadores = new ArrayList<>(fiadores);
@@ -33,10 +31,6 @@ public class ContratoLocacao extends Transacao {
 
         validarFormaPagamento();
         validarGarantiasLocacao();
-        calcularRepasses(Imobiliaria.TAXA_IMOBILIARIA_LOCACAO);
-
-        getImovel().alterarSituacao(SituacaoImovel.LOCADO);
-
     }
 
     public void validarGarantiasLocacao() {

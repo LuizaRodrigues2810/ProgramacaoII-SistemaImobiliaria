@@ -58,9 +58,6 @@ public class ImovelDAO {
                 encontrados.add(imovel);
             }
         }
-        if(encontrados == null|| encontrados.isEmpty()){
-            throw new IllegalArgumentException("Proprietário não existe");
-        }
         return encontrados;
     }
     public Imovel buscarPorCodigo(int codigo){

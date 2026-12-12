@@ -3,7 +3,7 @@ package model.enums;
 public enum Sexo {
     FEMININO("Feminino"),
     MASCULINO("Masculino"),
-    PREFIRO_NAO_INFORMAR("Prefiro n\u00e3o informar");
+    PREFIRO_NAO_INFORMAR("Prefiro não informar");
 
     private final String descricao;
 

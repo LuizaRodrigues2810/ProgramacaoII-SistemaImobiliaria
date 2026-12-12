@@ -4,7 +4,7 @@ public enum EstadoCivil {
     CASADO("Casado(a)"),
     SOLTEIRO("Solteiro(a)"),
     DIVORCIADO("Divorciado(a)"),
-    VIUVO("Vi\u00favo(a)");
+    VIUVO("Viúvo(a)");
 
     private final String descricao;
 

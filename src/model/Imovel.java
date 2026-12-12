@@ -109,27 +109,33 @@ public abstract class Imovel {
     }
 
     public void alterarSituacao(SituacaoImovel novaSituacao) throws StatusImovelInvalidoException {
-        if(novaSituacao == null){
+        if (novaSituacao == null) {
             throw new StatusImovelInvalidoException("A nova situação do imóvel não pode ser nula.");
         }
         boolean alterado = false;
 
-        if(this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.VENDIDO
-                && this.finalidade == FinalidadeImovel.VENDA ){
+        if (this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.VENDIDO
+                && this.finalidade == FinalidadeImovel.VENDA) {
             this.situacao = novaSituacao;
             alterado = true;
         }
 
-        if(this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.LOCADO &&
-        this.finalidade == FinalidadeImovel.LOCACAO){
+        if (this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.LOCADO
+                && this.finalidade == FinalidadeImovel.LOCACAO) {
             this.situacao = novaSituacao;
             alterado = true;
         }
 
-        if(!alterado){
+        if (this.situacao == SituacaoImovel.LOCADO && novaSituacao == SituacaoImovel.DISPONIVEL
+                && this.finalidade == FinalidadeImovel.LOCACAO) {
+            this.situacao = novaSituacao;
+            this.dataAnuncio = LocalDate.now();
+            alterado = true;
+        }
+
+        if (!alterado) {
             throw new StatusImovelInvalidoException("Transação inválida");
         }
-
     }
     public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws  StatusImovelInvalidoException{
         if(this.situacao == SituacaoImovel.DISPONIVEL){
@@ -165,25 +171,6 @@ public abstract class Imovel {
                 "\nProprietários:" + formatarProprietarios();
     }
 
-    public abstract boolean validarCaracteristicas();
-
-    protected boolean validarCaracteristicasBase(){
-        if (getArea() == null || getArea() <= 0) {
-            return false;
-        }
-        if (getEndereco() == null) {
-            return false;
-        }
-        if (getDataAnuncio() == null) {
-            return false;
-        }
-        if (getValorSugerido() == null || getValorSugerido() <= 0) {
-            return false;
-        }
-        if (getProprietarios() == null || getProprietarios().isEmpty()) {
-            return false;
-        }
-        return true;
-    }
+    public abstract boolean  validarCaracteristicas();
 
 }

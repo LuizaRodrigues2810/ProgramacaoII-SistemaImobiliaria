@@ -1,6 +1,8 @@
 package controller;
 
 import dao.ClienteDAO;
+
+import java.util.ArrayList;
 import java.util.List;
 import model.Cliente;
 import model.Endereco;
@@ -14,19 +16,46 @@ public class ClienteController {
     }
 
     public void cadastrarCliente(Cliente novoCliente) throws ClienteDuplicadoException {
-        if(novoCliente == null){
+        if (novoCliente == null) {
             throw new IllegalArgumentException("O cliente não pode ser nulo.");
         }
-        if(clienteDAO.buscarPorCpf(novoCliente.getCpf()) != null){
-            throw new ClienteDuplicadoException("Já existe um cliente cadastrado com esse CPF (como proprietário).");
+
+        Cliente existente = clienteDAO.buscarPorCpf(novoCliente.getCpf());
+        if (existente != null) {
+            throw new ClienteDuplicadoException("Já existe um cliente cadastrado com esse CPF.");
+        } else {
+            clienteDAO.salvar(novoCliente);
         }
     }
 
     public boolean atualizarDadosCliente(String cpf, Endereco novoEndereco, List<String> novosTelefones) {
-        throw new UnsupportedOperationException("A implementar");
+        if (cpf == null || cpf.isBlank()) {
+            return false;
+        }
+
+        Cliente cliente = clienteDAO.buscarPorCpf(cpf.trim());
+        if (cliente == null) {
+            return false;
+        } else {
+            if (novoEndereco != null) {
+                cliente.setEndereco(novoEndereco);
+            }
+            if (novosTelefones != null && !novosTelefones.isEmpty()) {
+                cliente.setTelefones(novosTelefones);
+            }
+            return true;
+        }
+    }
+    public Cliente buscarClientesPorCpf(String cpf) {
+        if (cpf == null || cpf.isBlank()) {
+            return null;
+        } else {
+            return clienteDAO.buscarPorCpf(cpf.trim());
+        }
     }
 
-    public List<Cliente> buscarClientesPorCpf(String cpf) {
-        throw new UnsupportedOperationException("A implementar");
+    public List<Cliente> listarClientes() {
+        return clienteDAO.listarTodos();
     }
 }
+

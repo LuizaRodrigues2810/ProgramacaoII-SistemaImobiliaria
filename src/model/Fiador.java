@@ -10,7 +10,19 @@ public class Fiador extends Pessoa {
     }
 
     public boolean validarDados() {
-        throw new UnsupportedOperationException("A implementar");
+        if (getNome() == null || getNome().isBlank()) {
+            return false;
+        }
+        if (getCpf() == null || getCpf().isBlank()) {
+            return false;
+        }
+        if (this.telefone == null || this.telefone.isBlank()) {
+            return false;
+        }
+        if (getEndereco() == null) {
+            return false;
+        }
+        return true;
     }
 
     public String getTelefone() {

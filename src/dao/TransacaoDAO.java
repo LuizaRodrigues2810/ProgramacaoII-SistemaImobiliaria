@@ -9,7 +9,7 @@ public class TransacaoDAO {
     private final List<Transacao> transacoes = new ArrayList<>();
 
     public void salvar(Transacao transacao) {
-        if (transacao != null){
+        if (transacao == null){
             throw new IllegalArgumentException("Transação não pode ser nula.");
         }
         this.transacoes.add(transacao);
