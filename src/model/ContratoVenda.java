@@ -35,7 +35,7 @@ public class ContratoVenda extends Transacao {
     }
 
     public void registrarEscritura() throws ImovelInvalidoException, StatusImovelInvalidoException {
-        if (getImovel().validarCaracteristicas()) {
+        if (!getImovel().validarCaracteristicas()) {
             throw new ImovelInvalidoException(
                     "Não é possível registrar escritura: as características do imóvel são inválidas."
             );

@@ -47,6 +47,6 @@ public class SalaComercial extends Imovel{
     }
     @Override
     public boolean validarCaracteristicas(){
-        return getArea() <= 0 || getQtdComodos() < 1 || getQtdBanheiros() < 1;
+        return getArea() <= 0  || getQtdComodos() < 1 || getQtdBanheiros() < 1;
     }
 }

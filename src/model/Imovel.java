@@ -165,6 +165,6 @@ public abstract class Imovel {
                 "\nProprietários:" + formatarProprietarios();
     }
 
-    public abstract boolean validarCaracteristicas();
+    public abstract boolean  validarCaracteristicas();
 
 }

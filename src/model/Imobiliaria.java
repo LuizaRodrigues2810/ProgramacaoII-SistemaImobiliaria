@@ -59,7 +59,7 @@ public class Imobiliaria {
             throw new ImovelInvalidoException("O imóvel precisa estar disponível para ser adicionado.");
         }
 
-        if(imovel.validarCaracteristicas()){
+        if(!imovel.validarCaracteristicas()){
             throw new ImovelInvalidoException("Caracteristicas inseridas inválidas");
         }
         if(!imoveis.contains(imovel)){

@@ -85,7 +85,7 @@ public abstract class ImovelResidencial extends Imovel {
     }
 
     @Override
-    public String gerarFichaDetalhada() {
+    public  String gerarFichaDetalhada() {
         return super.gerarFichaBase() +
                 "\nQuantidade de quartos: " + getQtdQuartos() +
                 "\nQuantidade de suítes: " + getQtdSuites()+
