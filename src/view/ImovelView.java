@@ -30,16 +30,18 @@ public class ImovelView {
 
     public void exibir() {
         JFrame janela = new JFrame("Imóveis");
-        janela.setSize(420, 320);
+        janela.setSize(420, 420);
         janela.setLocationRelativeTo(null);
         janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-        JPanel painelImovel = new JPanel(new GridLayout(6, 1, 8, 8));
+        JPanel painelImovel = new JPanel(new GridLayout(8, 1, 8, 8));
 
         JButton btnCadastrar = new JButton("Cadastrar Imóvel");
         JButton btnBuscarCodigo = new JButton("Buscar por Código");
         JButton btnFiltrar = new JButton("Filtrar Imóveis");
         JButton btnAlterarFinalidade = new JButton("Alterar Finalidade");
+        JButton btnEncerrarLocacao = new JButton("Encerrar Locação");
+        JButton btnBuscarProprietario = new JButton("Buscar por Proprietário");
         JButton btnListar = new JButton("Listar Imóveis");
         JButton btnVoltar = new JButton("Voltar");
 
@@ -47,6 +49,8 @@ public class ImovelView {
         btnBuscarCodigo.addActionListener(e -> buscarPorCodigo());
         btnFiltrar.addActionListener(e -> filtrar());
         btnAlterarFinalidade.addActionListener(e -> alterarFinalidade());
+        btnEncerrarLocacao.addActionListener(e -> encerrarLocacao());
+        btnBuscarProprietario.addActionListener(e -> buscarPorProprietario());
         btnListar.addActionListener(e -> listar());
         btnVoltar.addActionListener(e -> janela.dispose());
 
@@ -54,6 +58,8 @@ public class ImovelView {
         painelImovel.add(btnBuscarCodigo);
         painelImovel.add(btnFiltrar);
         painelImovel.add(btnAlterarFinalidade);
+        painelImovel.add(btnEncerrarLocacao);
+        painelImovel.add(btnBuscarProprietario);
         painelImovel.add(btnListar);
         painelImovel.add(btnVoltar);
 
@@ -84,7 +90,7 @@ public class ImovelView {
         JPanel form = new JPanel(new GridLayout(15, 2, 5, 5));
         form.add(new JLabel("Tipo de Imóvel:"));
         form.add(comboTipo);
-        form.add(new JLabel("CPF do Proprietário:"));
+        form.add(new JLabel("CPF(s) do Proprietário (separe por vírgula):"));
         form.add(campoCpfProprietario);
         form.add(new JLabel("Finalidade:"));
         form.add(comboFinalidade);
@@ -123,7 +129,7 @@ public class ImovelView {
             try {
                 List<ClienteProprietario> proprietarios = buscarProprietarios(campoCpfProprietario.getText());
                 if (proprietarios.isEmpty()) {
-                    JOptionPane.showMessageDialog(null, "Proprietário não encontrado ou CPF não pertence a um ClienteProprietario!");
+                    JOptionPane.showMessageDialog(null, "Informe o CPF de pelo menos um proprietário!");
                     return;
                 }
 
@@ -171,14 +177,25 @@ public class ImovelView {
         }
 
     }
+    // Aceita um ou mais CPFs separados por vírgula (ex.: 111, 222).
+    // Se algum CPF não existir ou não for de um ClienteProprietario, avisa qual foi.
     private List<ClienteProprietario> buscarProprietarios(String cpfDigitado) {
         List<ClienteProprietario> lista = new ArrayList<ClienteProprietario>();
         if (clienteDAO == null || cpfDigitado == null || cpfDigitado.isBlank()) {
             return lista;
         }
-        Cliente cliente = clienteDAO.buscarPorCpf(cpfDigitado.trim());
-        if (cliente instanceof ClienteProprietario) {
-            lista.add((ClienteProprietario) cliente);
+        for (String cpf : cpfDigitado.split(",")) {
+            cpf = cpf.trim();
+            if (cpf.isEmpty()) {
+                continue;
+            }
+            Cliente cliente = clienteDAO.buscarPorCpf(cpf);
+            if (!(cliente instanceof ClienteProprietario)) {
+                throw new IllegalArgumentException("CPF " + cpf + " não encontrado ou não pertence a um proprietário!");
+            }
+            if (!lista.contains(cliente)) {
+                lista.add((ClienteProprietario) cliente);
+            }
         }
         return lista;
     }
@@ -382,9 +399,22 @@ public class ImovelView {
             return;
         }
 
-        JComboBox<FinalidadeImovel> comboFinalidade = new JComboBox<FinalidadeImovel>(FinalidadeImovel.values());
-        JComboBox<SituacaoImovel> comboSituacao = new JComboBox<SituacaoImovel>(SituacaoImovel.values());
-        JComboBox<CategoriaImovel> comboCategoria = new JComboBox<CategoriaImovel>(CategoriaImovel.values());
+        // "Todos" é o primeiro item de cada combo e significa "não filtrar por este campo"
+        JComboBox<Object> comboFinalidade = new JComboBox<Object>();
+        comboFinalidade.addItem("Todos");
+        for (FinalidadeImovel f : FinalidadeImovel.values()) {
+            comboFinalidade.addItem(f);
+        }
+        JComboBox<Object> comboSituacao = new JComboBox<Object>();
+        comboSituacao.addItem("Todos");
+        for (SituacaoImovel si : SituacaoImovel.values()) {
+            comboSituacao.addItem(si);
+        }
+        JComboBox<Object> comboCategoria = new JComboBox<Object>();
+        comboCategoria.addItem("Todos");
+        for (CategoriaImovel c : CategoriaImovel.values()) {
+            comboCategoria.addItem(c);
+        }
         JTextField campoBairro = new JTextField();
 
         JPanel form = new JPanel(new GridLayout(4, 2, 5, 5));
@@ -399,11 +429,22 @@ public class ImovelView {
 
         int res = JOptionPane.showConfirmDialog(null, form, "Filtrar Imóveis", JOptionPane.OK_CANCEL_OPTION);
         if (res == JOptionPane.OK_OPTION) {
+            // se o item escolhido for "Todos" (String), passa null e o DAO ignora o filtro
+            FinalidadeImovel finalidade = null;
+            if (comboFinalidade.getSelectedItem() instanceof FinalidadeImovel) {
+                finalidade = (FinalidadeImovel) comboFinalidade.getSelectedItem();
+            }
+            SituacaoImovel situacao = null;
+            if (comboSituacao.getSelectedItem() instanceof SituacaoImovel) {
+                situacao = (SituacaoImovel) comboSituacao.getSelectedItem();
+            }
+            CategoriaImovel categoria = null;
+            if (comboCategoria.getSelectedItem() instanceof CategoriaImovel) {
+                categoria = (CategoriaImovel) comboCategoria.getSelectedItem();
+            }
+
             List<Imovel> lista = imovelController.filtrarImoveis(
-                    (FinalidadeImovel) comboFinalidade.getSelectedItem(),
-                    (SituacaoImovel) comboSituacao.getSelectedItem(),
-                    (CategoriaImovel) comboCategoria.getSelectedItem(),
-                    campoBairro.getText().trim()
+                    finalidade, situacao, categoria, campoBairro.getText().trim()
             );
 
             if (lista.isEmpty()) {
@@ -441,6 +482,57 @@ public class ImovelView {
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(null, "Código inválido!");
             } catch (StatusImovelInvalidoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
+        }
+    }
+
+    private void encerrarLocacao() {
+        String codigoTexto = JOptionPane.showInputDialog(null, "Digite o código do imóvel locado:");
+        if (codigoTexto != null && !codigoTexto.trim().isEmpty()) {
+            try {
+                int codigo = Integer.parseInt(codigoTexto.trim());
+                Imovel imovel = imovelController.buscarImovelPorCodigo(codigo);
+                if (imovel == null) {
+                    JOptionPane.showMessageDialog(null, "Imóvel não encontrado.");
+                } else {
+                    imovelController.encerrarLocacao(imovel);
+                    JOptionPane.showMessageDialog(null, "Locação encerrada! O imóvel voltou a ficar disponível.");
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Código inválido!");
+            } catch (StatusImovelInvalidoException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
+        }
+    }
+
+    private void buscarPorProprietario() {
+        String cpf = JOptionPane.showInputDialog(null, "Digite o CPF do proprietário:");
+        if (cpf != null && !cpf.trim().isEmpty()) {
+            try {
+                List<ClienteProprietario> encontrados = buscarProprietarios(cpf);
+                if (encontrados.size() != 1) {
+                    JOptionPane.showMessageDialog(null, "Informe o CPF de um único proprietário!");
+                    return;
+                }
+                ClienteProprietario proprietario = encontrados.get(0);
+                List<Imovel> lista = imovelController.buscarImoveisPorProprietario(proprietario);
+                if (lista.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Nenhum imóvel cadastrado para " + proprietario.getNome() + ".");
+                } else {
+                    StringBuilder sb = new StringBuilder("Imóveis de " + proprietario.getNome() + ":\n");
+                    for (Imovel im : lista) {
+                        sb.append("Cód. ").append(im.getCodigo())
+                                .append(" | ").append(im.getCategoria())
+                                .append(" | ").append(im.getFinalidade())
+                                .append(" | ").append(im.getSituacao())
+                                .append(" | R$ ").append(im.getValorSugerido())
+                                .append("\n");
+                    }
+                    JOptionPane.showMessageDialog(null, sb.toString());
+                }
+            } catch (IllegalArgumentException ex) {
                 JOptionPane.showMessageDialog(null, ex.getMessage());
             }
         }

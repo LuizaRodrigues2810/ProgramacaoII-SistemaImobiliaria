@@ -58,7 +58,7 @@ public class Apartamento extends ImovelResidencial{
     }
     @Override
     public boolean validarCaracteristicas(){
-        return getArea() < 1 || getQtdSuites() < 0 || getVagasGaragem() < 0 || getAndar() < 0
-                || getValorCondominio() <  0;
+        return !(getArea() < 1 || getQtdSuites() < 0 || getVagasGaragem() < 0 || getAndar() < 0
+                || getValorCondominio() < 0);
     }
 }
