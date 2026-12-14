@@ -35,7 +35,7 @@ public class PrincipalComLogin {
         ClienteController clienteController = new ClienteController(clienteDAO);
         FiadorController fiadorController = new FiadorController(fiadorDAO);
         FuncionarioController funcionarioController = new FuncionarioController(funcionarioDAO, transacaoDAO, imobiliaria);
-        ImovelController imovelController = new ImovelController(imovelDAO, imobiliaria);
+        ImovelController imovelController = new ImovelController(imovelDAO);
         TransacaoController transacaoController = new TransacaoController(transacaoDAO);
 
         ClienteView clienteView = new ClienteView(clienteController);

@@ -11,12 +11,12 @@ public class Terreno extends Imovel{
     private double comprimento;
     private boolean possuiAcliveDeclive;
 
-    public Terreno(FinalidadeImovel finalidade,
+    public Terreno(FinalidadeImovel finalidade,LocalDate dataAnuncio,
                    Double area, Endereco endereco, Double valorSugerido,
                    List<ClienteProprietario> proprietarios,
                    double largura, double comprimento, boolean possuiAcliveDeclive) {
         super(finalidade, SituacaoImovel.DISPONIVEL,
-                null, LocalDate.now(), area, endereco, valorSugerido, proprietarios);
+                null, dataAnuncio, area, endereco, valorSugerido, proprietarios);
         this.categoria = CategoriaImovel.TERRENO;
         this.largura = largura;
         this.comprimento = comprimento;
@@ -57,6 +57,6 @@ public class Terreno extends Imovel{
     }
     @Override
     public boolean validarCaracteristicas(){
-        return !(getLargura() <= 0 || getComprimento() <= 0);
+        return !(getLargura() <= 0 || getComprimento() <= 0 || Math.abs(getArea() - (getLargura() * getComprimento())) <= 0.01);
     }
 }

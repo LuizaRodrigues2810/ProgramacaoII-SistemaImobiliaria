@@ -160,7 +160,7 @@ public class ImovelView {
                 } else if ("Sala Comercial".equals(tipo)) {
                     novoImovel = criarSalaComercial(finalidade, situacao, dataConstrucao, dataAnuncio, area, endereco, valorSugerido, proprietarios);
                 } else {
-                    novoImovel = criarTerreno(finalidade, area, endereco, valorSugerido, proprietarios);
+                    novoImovel = criarTerreno(finalidade,dataAnuncio, area, endereco, valorSugerido, proprietarios);
                 }
 
                 if (novoImovel != null) {
@@ -345,7 +345,7 @@ public class ImovelView {
         );
     }
 
-    private Terreno criarTerreno(FinalidadeImovel finalidade, Double area, Endereco endereco,
+    private Terreno criarTerreno(FinalidadeImovel finalidade,LocalDate dataAnuncio, Double area, Endereco endereco,
                                  Double valorSugerido, List<ClienteProprietario> proprietarios) {
         JTextField campoLargura = new JTextField();
         JTextField campoComprimento = new JTextField();
@@ -366,6 +366,7 @@ public class ImovelView {
 
         return new Terreno(
                 finalidade,
+                dataAnuncio,
                 area,
                 endereco,
                 valorSugerido,

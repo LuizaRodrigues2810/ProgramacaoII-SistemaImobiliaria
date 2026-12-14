@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.ClienteProprietario;
-import model.Imobiliaria;
 import model.Imovel;
 import model.enums.CategoriaImovel;
 import model.enums.FinalidadeImovel;
@@ -16,11 +15,11 @@ import model.exception.StatusImovelInvalidoException;
 
 public class ImovelController {
     private final ImovelDAO imovelDAO;
-    private final Imobiliaria imobiliaria;
-
-    public ImovelController(ImovelDAO imovelDAO, Imobiliaria imobiliaria) {
+    public ImovelController(ImovelDAO imovelDAO) {
+        if (imovelDAO == null) {
+            throw new IllegalArgumentException("DAO não pode ser nulo.");
+        }
         this.imovelDAO = imovelDAO;
-        this.imobiliaria = imobiliaria;
     }
 
     public void cadastrarImovel(Imovel imovel) throws ImovelInvalidoException {
@@ -39,34 +38,26 @@ public class ImovelController {
         if (imovel.getProprietarios() == null || imovel.getProprietarios().isEmpty()) {
             throw new ImovelInvalidoException("O imóvel precisa ter pelo menos um proprietário.");
         }
+        if (imovel.getSituacao() != SituacaoImovel.DISPONIVEL) {
+            throw new ImovelInvalidoException("O imóvel precisa estar disponível para ser cadastrado.");
+        }
 
         imovelDAO.salvar(imovel);
-
-        if (imobiliaria != null) {
-            imobiliaria.adicionarImovel(imovel);
-        }
     }
     public List<Imovel> filtrarImoveis(FinalidadeImovel finalidade, SituacaoImovel situacao,
                                        CategoriaImovel categoria, String bairro) {
-
-        if (imovelDAO == null) {
-            return new ArrayList<>();
-        }
         // O controller só repassa o pedido; quem filtra de verdade é o DAO
         return imovelDAO.filtrar(finalidade, situacao, categoria, bairro);
     }
 
     public List<Imovel> buscarImoveisPorProprietario(ClienteProprietario proprietario) {
-        if (imovelDAO == null || proprietario == null) {
+        if (proprietario == null) {
             return new ArrayList<>();
         }
         return imovelDAO.buscarPorProprietario(proprietario);
     }
 
     public Imovel buscarImovelPorCodigo(int codigo) {
-        if (imovelDAO == null) {
-            return null;
-        }
         return imovelDAO.buscarPorCodigo(codigo);
     }
 
@@ -82,6 +73,9 @@ public class ImovelController {
             if (imovel == null) {
                 throw new StatusImovelInvalidoException("Imóvel não pode ser nulo.");
             }
+        if (novaFinalidade == null) {
+            throw new StatusImovelInvalidoException("A nova finalidade do imóvel é obrigatória.");
+        }
             imovel.alterarFinalidade(novaFinalidade);
     }
 }
