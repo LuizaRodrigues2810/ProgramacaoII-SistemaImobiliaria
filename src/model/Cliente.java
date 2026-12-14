@@ -29,7 +29,7 @@ public abstract class Cliente extends Pessoa {
 
     private static String validarTexto(String valor, String campo) {
         if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException(campo + " é obrigatório.");
+            throw new IllegalArgumentException("O campo " + campo + " é obrigatório.");
         }
         return valor.trim();
     }

@@ -57,8 +57,8 @@ public class ContratoLocacao extends Transacao {
 
     @Override
     public void calcularRepasses(double percImobiliaria) {
-        this.valorImobiliaria = getValorReal() * percImobiliaria;
         this.comissaoFuncionario = getValorReal() * getFuncionario().getPercentualComissao();
+        this.valorImobiliaria = (getValorReal() * percImobiliaria) - this.comissaoFuncionario;
     }
 
     public List<Fiador> getFiadores() {

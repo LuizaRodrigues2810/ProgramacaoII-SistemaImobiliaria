@@ -129,12 +129,17 @@ public abstract class Imovel {
         if (this.situacao == SituacaoImovel.LOCADO && novaSituacao == SituacaoImovel.DISPONIVEL
                 && this.finalidade == FinalidadeImovel.LOCACAO) {
             this.situacao = novaSituacao;
-            this.dataAnuncio = LocalDate.now();
+            alterado = true;
+        }
+
+        if (this.situacao == SituacaoImovel.DISPONIVEL && novaSituacao == SituacaoImovel.DISPONIVEL) {
             alterado = true;
         }
 
         if (!alterado) {
-            throw new StatusImovelInvalidoException("Transação inválida");
+            throw new StatusImovelInvalidoException("Não é possível mudar a situação do imóvel de "
+                    + this.situacao + " para " + novaSituacao
+                    + " (finalidade atual: " + this.finalidade + ").");
         }
     }
     public void alterarFinalidade(FinalidadeImovel novaFinalidade) throws  StatusImovelInvalidoException{
@@ -142,7 +147,8 @@ public abstract class Imovel {
             this.finalidade = novaFinalidade;
             this.dataAnuncio = LocalDate.now();
         }else{
-            throw new StatusImovelInvalidoException("Imovel inválido");
+            throw new StatusImovelInvalidoException("A finalidade só pode ser alterada com o imóvel DISPONIVEL (situação atual: "
+                    + this.situacao + ").");
         }
     }
     private String formatarProprietarios() {

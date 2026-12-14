@@ -53,14 +53,21 @@ public class Imobiliaria {
 
     public void adicionarImovel (Imovel imovel) throws ImovelInvalidoException {
         if(imovel == null){
-            throw new ImovelInvalidoException("Imovel não informado");
+            throw new ImovelInvalidoException("Imóvel não informado.");
         }
         if(imovel.getSituacao() != SituacaoImovel.DISPONIVEL){
             throw new ImovelInvalidoException("O imóvel precisa estar disponível para ser adicionado.");
         }
 
+        if(imovel.getValorSugerido() == null || imovel.getValorSugerido() <= 0){
+            throw new ImovelInvalidoException("O valor sugerido do imóvel deve ser maior que zero.");
+        }
+        if(imovel.getProprietarios() == null || imovel.getProprietarios().isEmpty()){
+            throw new ImovelInvalidoException("O imóvel precisa ter pelo menos um proprietário.");
+        }
+
         if(!imovel.validarCaracteristicas()){
-            throw new ImovelInvalidoException("Caracteristicas inseridas inválidas");
+            throw new ImovelInvalidoException("As características do imóvel são inválidas.");
         }
         if(!imoveis.contains(imovel)){
             imoveis.add(imovel);

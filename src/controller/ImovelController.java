@@ -32,6 +32,14 @@ public class ImovelController {
             throw new ImovelInvalidoException("As características do imóvel são inválidas.");
         }
 
+        if (imovel.getValorSugerido() == null || imovel.getValorSugerido() <= 0) {
+            throw new ImovelInvalidoException("O valor sugerido do imóvel deve ser maior que zero.");
+        }
+
+        if (imovel.getProprietarios() == null || imovel.getProprietarios().isEmpty()) {
+            throw new ImovelInvalidoException("O imóvel precisa ter pelo menos um proprietário.");
+        }
+
         imovelDAO.salvar(imovel);
 
         if (imobiliaria != null) {

@@ -28,8 +28,8 @@ public class ContratoVenda extends Transacao {
         if (getFuncionario() == null) {
             throw new IllegalStateException("Funcionário responsável é obrigatório para calcular comissão.");
         }
-        this.valorImobiliaria = getValorReal() * percImobiliaria;
         this.comissaoFuncionario = getValorReal() * getFuncionario().getPercentualComissao();
+        this.valorImobiliaria = (getValorReal() * percImobiliaria) - this.comissaoFuncionario;
     }
 
     public void registrarEscritura() throws ImovelInvalidoException, StatusImovelInvalidoException {

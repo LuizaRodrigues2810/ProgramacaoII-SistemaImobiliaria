@@ -21,7 +21,7 @@ public class Casa extends ImovelResidencial{
     }
     @Override
     public boolean validarCaracteristicas(){
-        return !(getArea() <= 0 || getQtdQuartos() < 0 || getQtdSuites() < 0 || getVagasGaragem() < 0);
+        return !(getArea() <= 0 || getQtdQuartos() < 1 || getQtdSuites() < 0 || getVagasGaragem() < 0);
     }
 
 

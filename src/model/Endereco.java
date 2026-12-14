@@ -23,7 +23,7 @@ public class Endereco {
 
     private static String validarObrigatorio(String valor, String campo) {
         if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException(campo + " é obrigatório.");
+            throw new IllegalArgumentException("O campo " + campo + " é obrigatório.");
         }
         return valor.trim();
     }
