@@ -49,7 +49,7 @@ public class ClienteView {
     }
 
     private void cadastrar() {
-        String[] tiposCliente = { "Cliente Usuário", "Cliente Proprietário" };
+        String[] tiposCliente = { "Usuário", "Proprietário" };
         JComboBox<String> comboTipo = new JComboBox<String>(tiposCliente);
         JComboBox<Sexo> comboSexo = new JComboBox<Sexo>(Sexo.values());
         JComboBox<EstadoCivil> comboEstadoCivil = new JComboBox<EstadoCivil>(EstadoCivil.values());
