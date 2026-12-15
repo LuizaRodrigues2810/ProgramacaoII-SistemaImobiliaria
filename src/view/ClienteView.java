@@ -15,6 +15,9 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class ClienteView {
+    private static final String TIPO_USUARIO = "Usuário";
+    private static final String TIPO_PROPRIETARIO = "Proprietário";
+
     private final ClienteController clienteController;
 
     public ClienteView(ClienteController clienteController) {
@@ -49,7 +52,7 @@ public class ClienteView {
     }
 
     private void cadastrar() {
-        String[] tiposCliente = { "Usuário", "Proprietário" };
+        String[] tiposCliente = { TIPO_USUARIO, TIPO_PROPRIETARIO };
         JComboBox<String> comboTipo = new JComboBox<String>(tiposCliente);
         JComboBox<Sexo> comboSexo = new JComboBox<Sexo>(Sexo.values());
         JComboBox<EstadoCivil> comboEstadoCivil = new JComboBox<EstadoCivil>(EstadoCivil.values());
@@ -126,7 +129,7 @@ public class ClienteView {
                 EstadoCivil estadoCivil = (EstadoCivil) comboEstadoCivil.getSelectedItem();
                 String tipoEscolhido = (String) comboTipo.getSelectedItem();
 
-                if ("Cliente Usuário".equals(tipoEscolhido)) {
+                if (TIPO_USUARIO.equals(tipoEscolhido)) {
                     ClienteUsuario usuario = new ClienteUsuario(
                             campoNome.getText(),
                             campoCpf.getText(),
