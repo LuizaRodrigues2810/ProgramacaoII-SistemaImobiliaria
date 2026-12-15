@@ -13,7 +13,6 @@ import dao.TransacaoDAO;
 import java.time.LocalDate;
 import model.Endereco;
 import model.Funcionario;
-import model.Imobiliaria;
 import view.ClienteView;
 import view.FiadorView;
 import view.FuncionarioView;
@@ -24,8 +23,6 @@ import view.TransacaoView;
 
 public class PrincipalComLogin {
     public static void main(String[] args) {
-        Imobiliaria imobiliaria = new Imobiliaria("Imobiliária FACSI");
-
         ClienteDAO clienteDAO = new ClienteDAO();
         FiadorDAO fiadorDAO = new FiadorDAO();
         FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
@@ -34,7 +31,7 @@ public class PrincipalComLogin {
 
         ClienteController clienteController = new ClienteController(clienteDAO);
         FiadorController fiadorController = new FiadorController(fiadorDAO);
-        FuncionarioController funcionarioController = new FuncionarioController(funcionarioDAO, transacaoDAO, imobiliaria);
+        FuncionarioController funcionarioController = new FuncionarioController(funcionarioDAO, transacaoDAO);
         ImovelController imovelController = new ImovelController(imovelDAO);
         TransacaoController transacaoController = new TransacaoController(transacaoDAO);
 
